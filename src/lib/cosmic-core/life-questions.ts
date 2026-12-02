@@ -101,18 +101,13 @@ const TYPE_HERE: Record<HdTypeName, string> = {
 };
 
 export function lifeQuestionsPartThreads(p: HumanDesignProfile, gk: GeneKeysProfile): Record<PartName, string> {
-  const auth: Authority = p.authority ?? "None";
-  const profileTag = p.profileConscious && p.profileUnconscious ? `${p.profileConscious}/${p.profileUnconscious} ` : "";
-  const mapOf = p.type
-    ? `the map of a ${profileTag}${p.type} with ${AUTHORITY_NAME[auth]} authority`
-    : "my map";
   const sn = p.southNodeConscious ?? p.southNodeUnconscious;
   const early = sn && GATES[sn] ? ` Early on, I knew a lot about ${firstClause(expr(sn, "low"))}.` : "";
   const sun = p.sunConscious && GATES[p.sunConscious] ? GATES[p.sunConscious].traditionalName : "";
   const attraction = gk.attraction ? GENE_KEY_FREQUENCIES[gk.attraction]?.gift : "";
   return {
-    "At a Glance":
-      `Before I walk anywhere, I look at the map. Here is mine, ${mapOf}, in a few lines.`,
+    // No thread here: Cléa cut it on 2 Dec 2026 ("it adds nothing").
+    "At a Glance": "",
     "How I'm Built":
       `Before I set out, I want to know what I'm traveling in.${p.type ? ` I'm a ${p.type}, ${TYPE_HERE[p.type]}.` : ""} Nobody handed me instructions for any of this, so I learned most of it the hard way, often by trying to be someone else. These chapters are the instructions I never got.`,
     "Where I've Been":
