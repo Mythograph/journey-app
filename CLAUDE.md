@@ -97,8 +97,8 @@ into a shared package that **both** journey-app and the Story Loom app depend on
   plain life questions in four parts, with two layers per chapter: a short
   first-person version that mirrors a lived moment then names the placement,
   and a folded chart-reader layer in second person. Supporting files:
-  `channels.ts` (wiring + emotional wave types), `gate-moments.ts` (DRAFT
-  shadow/gift moments for all 64 gates, for Cléa's edit), `primer.ts` (the
+  `channels.ts` (wiring + emotional wave types), `gate-moments.ts` (voice-checked 2 Dec;
+  shadow/gift moments for all 64 gates), `primer.ts` (the
   "New to Human Design and Gene Keys?" explainer), `village.ts` (Gene Keys
   sequences as structured views: one chapter per sequence, drawn as a map).
   The reading opens with a "What matters most" summary and closes with five
