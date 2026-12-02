@@ -10,7 +10,7 @@
 // single glyph the grammar normalizer leaves untouched (it is not punctuation,
 // and it is not a lowercase letter, so the paragraph-capitalize rule skips it).
 
-import { GATES } from "./gates.js";
+import { quantumWithTraditional } from "./gates.js";
 import type { HumanDesignProfile } from "./narrative.js";
 
 export const REFLECTION_MARKER = "✎ ";
@@ -45,8 +45,7 @@ const ALL_HEADINGS = [
 // Build the per-stage prompts. Keyed by heading; a heading absent from the map
 // (the recap) simply gets no prompt.
 function buildPrompts(profile: HumanDesignProfile): Record<string, string> {
-  const q = (n: number | null | undefined) => (n && GATES[n] ? GATES[n].quantumName : "");
-  const callGift = q(profile.sunConscious);
+  const callGift = quantumWithTraditional(profile.sunConscious);
 
   return {
     "THE ORDINARY WORLD":

@@ -116,6 +116,10 @@ into a shared package that **both** journey-app and the Story Loom app depend on
 
 Three naming systems coexist per gate by design: HD traditional name, Mythograph
 quantum name, and Gene Keys Shadow/Gift/Siddhi. Keep all three.
+A QAS (quantum) gate name never shows alone: use `quantumWithTraditional(n)`
+(`gates.ts`), which gives "Purpose (Self-Expression)". Type names are always the
+standard ones; the quantum type word may only describe ("a Manifestor, a kind of
+initiator"). Both per the Log Book, 1 Dec 2026.
 
 ### `src/lib/chart-engine/` — self-hosted chart calculator
 

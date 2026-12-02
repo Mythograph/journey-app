@@ -1459,3 +1459,16 @@ export function getGateName(num: number | null | undefined): string {
   if (!num) return "___";
   return GATES[num]?.quantumName ?? `Gate ${num}`;
 }
+
+/**
+ * A gate's QAS (quantum) name with its traditional name beside it, e.g.
+ * "Purpose (Self-Expression)". The QAS name never shows alone (Log Book,
+ * 1 Dec 2026). When both names match, the name shows once.
+ */
+export function quantumWithTraditional(n: number | null | undefined): string {
+  const g = n ? GATES[n] : undefined;
+  if (!g) return "";
+  return g.quantumName.toLowerCase() === g.traditionalName.toLowerCase()
+    ? g.quantumName
+    : `${g.quantumName} (${g.traditionalName})`;
+}

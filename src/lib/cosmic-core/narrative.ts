@@ -21,7 +21,7 @@
 //   then the "Am I made for this moment?" hinge, then Act II (the Village
 //   Journey, personalized through the Gene Keys sequences), then the recap.
 
-import { GATES, type GateBand, type GateField } from "./gates.js";
+import { GATES, quantumWithTraditional, type GateBand, type GateField } from "./gates.js";
 import { TYPE_PROFILES, type HdTypeName } from "./types.js";
 import { PROFILE_LINES, profileLineDescription } from "./profiles.js";
 import { CENTERS, type CenterName, type CenterStatus } from "./centers.js";
@@ -362,6 +362,9 @@ export function buildLifePurposeNarrative(profile: HumanDesignProfile, _name: st
   const vb  = (n: number | null) => gateExpr(n, "high", "verb");
   const gn  = (n: number | null) => (n && GATES[n] ? `Gate ${n} (${GATES[n].traditionalName})` : "");
   const q   = (n: number | null) => (n && GATES[n] ? GATES[n].quantumName : "");
+  // A QAS gate name never shows alone: the traditional name sits beside it
+  // (Log Book, 1 Dec 2026, "Take the Quantum Human Design names out").
+  const qt  = (n: number | null) => quantumWithTraditional(n);
   // High-expression grounding: quantum gift-name in the prose, traditional
   // name in the parenthetical reference.
   const giftSig = (label: string, c: number | null, u: number | null): string => {
@@ -448,7 +451,7 @@ There is a thread that runs through my life, through every version of myself, ev
 
 The deepest answer to why I am here is my incarnation cross${profile.incarnationCross ? `, the ${profile.incarnationCross}` : ""}. It is the largest pattern in my whole design, and it is built from four gates: the two lights of my personality, my conscious Sun and Earth, the purpose I am aware of carrying; and the two lights of my design, my unconscious Sun and Earth, the purpose others feel me living before I can name it. Where the Sun is the gift I am here to give, the Earth beneath it is the ground I have to stand on to give it.${crossVarText}
 
-Consciously, I am here to ${vb(profile.sunConscious)}, my gift of ${q(profile.sunConscious)}, grounded in my gift of ${q(profile.earthConscious)}. This is the role I know I am playing: my Sun in ${gn(profile.sunConscious)} and my Earth in ${gn(profile.earthConscious)}. Beneath that, in my design, I am built to ${vb(profile.sunUnconscious)}, my gift of ${q(profile.sunUnconscious)}, grounded in my gift of ${q(profile.earthUnconscious)}, the role others recognize in me before I do: my Sun in ${gn(profile.sunUnconscious)} and my Earth in ${gn(profile.earthUnconscious)}. Together these four trace the theme my life keeps returning to, and most people do not fully recognize their cross until they are decades into living it.${crossDescText}
+Consciously, I am here to ${vb(profile.sunConscious)}, my gift of ${qt(profile.sunConscious)}, grounded in my gift of ${qt(profile.earthConscious)}. This is the role I know I am playing: my Sun in ${gn(profile.sunConscious)} and my Earth in ${gn(profile.earthConscious)}. Beneath that, in my design, I am built to ${vb(profile.sunUnconscious)}, my gift of ${qt(profile.sunUnconscious)}, grounded in my gift of ${qt(profile.earthUnconscious)}, the role others recognize in me before I do: my Sun in ${gn(profile.sunUnconscious)} and my Earth in ${gn(profile.earthUnconscious)}. Together these four trace the theme my life keeps returning to, and most people do not fully recognize their cross until they are decades into living it.${crossDescText}
 
 I am here to serve the world by ${typePurpose}. This is not a role I'm auditioning for or a standard I'm trying to meet. It is structural: the shape my energy is designed to take when I am living in alignment with what I actually am.`;
 
