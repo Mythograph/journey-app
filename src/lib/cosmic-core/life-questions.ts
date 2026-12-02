@@ -109,7 +109,7 @@ export function lifeQuestionsPartThreads(p: HumanDesignProfile, gk: GeneKeysProf
     // No thread here: Cléa cut it on 2 Dec 2026 ("it adds nothing").
     "At a Glance": "",
     "How I'm Built":
-      `Before I set out, I want to know what I'm traveling in.${p.type ? ` I'm a ${p.type}, ${TYPE_HERE[p.type]}.` : ""} Nobody handed me instructions for any of this, so I learned most of it the hard way, often by trying to be someone else. These chapters are the instructions I never got.`,
+      `${p.type ? `I'm a ${p.type}, ${TYPE_HERE[p.type]}. ` : ""}Nobody handed me instructions for any of this, so I learned most of it the hard way, often by trying to be someone else. These chapters are the instructions I never got.`,
     "Where I've Been":
       `I know how I'm built now. But a design only comes alive in a life, and mine has a history.${early} Before I look ahead, I turn around and look at the road behind me: what I carried, what kept testing me, where it hurt, and what kept me going anyway.`,
     "What I'm Here For":
