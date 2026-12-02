@@ -41,7 +41,7 @@ src/
     index.astro                 Landing page — two cards: free chart + $37 Stripe link
     chart.astro                 Free bodygraph tool (form + server-rendered chart + copy)
     journey/[token].astro       Token-gated paid reading page (3 states: ready / generating / no-data)
-    dev/test-journey.ts         DEV ONLY — creates a fake purchase + redirects to a reading. Delete before prod.
+    dev/test-journey.ts         DEV ONLY (404 outside astro dev) — creates a fake purchase + redirects to a reading
     api/
       stripe-webhook.ts         POST — verifies Stripe sig, creates token+purchase, forwards to Make.com
       generate-narrative.ts     GET ?token — triggers the background narrative function if not yet generated
@@ -215,7 +215,7 @@ Edit the narrative by changing the **template strings in
 - `/journey/[token]` — paid reading. Verifies the purchase by token; three UI
   states: narrative ready (renders sections), generating (polls), or awaiting
   birth data. Life Questions readings render as their own full page.
-- `/dev/test-journey` — dev shortcut that fakes a purchase. **Remove before prod.**
+- `/dev/test-journey` — dev shortcut that fakes a purchase; 404 on the live site.
 
 ## Purchase / fulfilment flow
 
