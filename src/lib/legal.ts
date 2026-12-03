@@ -1,12 +1,12 @@
 /**
- * Journey's terms, refund policy and privacy notice (25 Nov 2026), needed for
- * Paddle's website review. Built on Story Loom's pages so the two read alike.
- * Refunds: 14 days, any reason (Cléa, 25 Nov 2026). Paddle is the seller of
- * record; its wording on that is required near verbatim.
+ * Journey's terms, refund policy and privacy notice (25 Nov 2026). Built on
+ * Story Loom's pages so the two read alike. Refunds: 14 days, any reason
+ * (Cléa, 25 Nov 2026). Journey is sold through Stripe, with Mythograph as the
+ * seller (3 Dec 2026: Paddle declined Journey; Paddle is for Story Loom only).
  * Plain text only: each paragraph is one string.
  */
 
-export const LEGAL_UPDATED = "25 November 2026";
+export const LEGAL_UPDATED = "3 December 2026";
 export const CONTACT_EMAIL = "clea@mythograph.co";
 
 export interface LegalSection {
@@ -20,8 +20,8 @@ export interface LegalPage {
   sections: LegalSection[];
 }
 
-const PADDLE_LINE =
-  "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.";
+const SELLER_LINE =
+  "Journey Narratives are sold by Mythograph LLC. Stripe processes the payment; we never see or keep your card details.";
 
 export const TERMS: LegalPage = {
   title: "Terms of use",
@@ -37,9 +37,9 @@ export const TERMS: LegalPage = {
     {
       heading: "Buying a Journey Narrative",
       paragraphs: [
-        PADDLE_LINE,
+        SELLER_LINE,
         "The price is shown before you pay. After paying, you get an email with a private link to your reading page. You add your birth details there, and your reading is written from them.",
-        "Your receipt comes from Paddle. Earlier purchases were taken by Stripe; the same terms apply to them.",
+        "Your receipt comes from Stripe, on behalf of Mythograph.",
       ],
     },
     {
@@ -100,14 +100,14 @@ export const REFUNDS: LegalPage = {
     {
       heading: "How to ask",
       paragraphs: [
-        "Reply to your receipt from Paddle, or ask at paddle.net with the email you paid with. You can also write to " + CONTACT_EMAIL + " and we'll arrange it.",
-        PADDLE_LINE,
+        "Write to " + CONTACT_EMAIL + " from the email you paid with, and we'll arrange it.",
+        SELLER_LINE,
       ],
     },
     {
       heading: "When the money comes back",
       paragraphs: [
-        "Paddle returns the payment to the card or account you paid with. Banks usually take 5 to 10 working days to show it.",
+        "The payment goes back to the card or account you paid with. Banks usually take 5 to 10 working days to show it.",
       ],
     },
     {
@@ -132,7 +132,7 @@ export const PRIVACY: LegalPage = {
     {
       heading: "What we keep",
       paragraphs: [
-        "When you buy: your name and email, from Paddle (or Stripe, for earlier purchases), and the payment's reference. We never see or keep your card details.",
+        "When you buy: your name and email, from Stripe, and the payment's reference. We never see or keep your card details.",
         "For your reading: the name you enter, your birth date, time and place, the reading written from them, and anything you fill in on the reading's four-week tracker.",
         "For the free chart: the birth details you enter are used to draw the chart and aren't kept.",
       ],
@@ -146,7 +146,7 @@ export const PRIVACY: LegalPage = {
     {
       heading: "Who helps us",
       paragraphs: [
-        "Netlify hosts the site and stores readings. Paddle takes payments as the seller of record (Stripe did before). Resend sends our emails. LocationIQ turns a birthplace into map coordinates. Each sees only what it needs for its part.",
+        "Netlify hosts the site and stores readings. Stripe takes payments. Resend sends our emails. LocationIQ turns a birthplace into map coordinates. Each sees only what it needs for its part.",
       ],
     },
     {
@@ -158,7 +158,7 @@ export const PRIVACY: LegalPage = {
     {
       heading: "How long we keep it",
       paragraphs: [
-        "We keep your reading so your link keeps working. Ask us to delete it at any time and we will; the link then stops working, so save a copy first. Paddle keeps payment records as the law requires.",
+        "We keep your reading so your link keeps working. Ask us to delete it at any time and we will; the link then stops working, so save a copy first. Stripe keeps payment records as the law requires.",
       ],
     },
     {
