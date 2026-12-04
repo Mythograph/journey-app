@@ -106,3 +106,33 @@ test("the reading page renders every sign question box, and names the signs only
   const prompts = html.match(/<div class="more-q">[\s\S]*?<\/div><\/div>/g) ?? [];
   for (const p of prompts) assert.ok(!SIGN_NAMES.some((n) => p.includes(n)), p.slice(0, 120));
 });
+
+test("her woven story is saved under its own key, with room for a whole story", async () => {
+  const { MAX_WEAVE, WEAVE_KEY } = await import("../src/lib/reading/weave.ts");
+  assert.ok(isWritingKey(WEAVE_KEY));
+  assert.equal(saveAnswer({}, "u_1", WEAVE_KEY, "x".repeat(MAX_ANSWER + 1), now).ok, true);
+  assert.equal(saveAnswer({}, "u_1", WEAVE_KEY, "x".repeat(MAX_WEAVE + 1), now).ok, false);
+  assert.equal(saveAnswer({}, "u_1", "HOW DO I MOVE", "x".repeat(MAX_ANSWER + 1), now).ok, false);
+});
+
+test("the reading page ends with Weave your story, seeded from What is my life about?", async () => {
+  const { buildLifeQuestionsNarrative, normalizeGrammar } = await import("../src/lib/cosmic-core/index.js");
+  const { renderLifeQuestionsDocument } = await import("../src/lib/reading/life-questions-reading.js");
+  const { activations, profile, geneKeys } = await import("../scripts/fixtures/sample-manifestor-41.js");
+  const text = normalizeGrammar(buildLifeQuestionsNarrative({ profile, geneKeys, activations }));
+  const render = (writing?: { token: string }) => renderLifeQuestionsDocument({
+    text, profile, geneKeys, activations, writing,
+    bodygraph: { definedCenters: new Set(), definedChannels: [], personalityGates: new Set(), designGates: new Set() },
+  });
+  const html = render({ token: "jny_test" });
+  assert.ok(html.includes('id="weave"'));
+  assert.ok(html.includes('data-w="weave"'));
+  assert.ok(html.indexOf('id="weave"') > html.lastIndexOf('class="chapter'));
+  const cfg = JSON.parse(html.match(/<script type="application\/json" id="writing-config">([\s\S]*?)<\/script>/)![1]);
+  assert.ok(cfg.startWords.length > 100);
+  assert.ok(/\bI\b/.test(cfg.startWords), "first person");
+  // Without the writing feature (a printed or preview page) there is no weave.
+  const plain = render();
+  assert.ok(!plain.includes('id="weave"'));
+  assert.ok(!plain.includes("startWords\":\"I"));
+});

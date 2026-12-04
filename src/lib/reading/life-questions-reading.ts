@@ -39,6 +39,7 @@ import {
 import { renderBodygraph } from "../chart-engine/render.js";
 import type { CenterName } from "../chart-engine/types.js";
 import type { ClosingNote } from "../story-loom-bridge.js";
+import { WEAVE_KEY, WEAVE_START_KEY } from "./weave.js";
 
 export interface LifeQuestionsDocumentInput {
   text: string;
@@ -264,9 +265,14 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
 
   const signIn = input.writing ? `/account/sign-in?token=${encodeURIComponent(input.writing.token)}` : "";
   const writingIntro = input.writing
-    ? `<section class="writing-intro" id="writing"><p class="label">Your writing</p><p>Each question in this reading has room for your own words. Write as much or as little as comes. Over time, what you write here becomes your own story of this journey, in your voice.</p><p class="wi-private">Your writing is private to you. It's kept with your free Mythograph account, so it opens on any device where you sign in, and no one else who has this link can read it.</p><p class="wi-out" hidden><a class="wi-btn" href="${signIn}">Sign in to write</a> <a class="linkish" href="${signIn}&amp;new=1">Make a free account</a></p><p class="wi-in" hidden></p><details class="wi-delete" hidden><summary>Delete my writing</summary><p>This deletes everything you've written under this reading, on every device. Your reading stays as it is. It can't be undone, so save a copy as PDF first if you'd like to keep your words.</p><p><button type="button" class="wi-del-btn">Delete my writing</button> <span class="wi-del-state"></span></p></details><p class="wi-deleted" hidden>Your writing is deleted. The boxes are empty if you'd like to begin again.</p><p class="wi-other" hidden>The writing for this reading is kept with a different Mythograph account. If it's yours, sign in with that one.</p></section>`
+    ? `<section class="writing-intro" id="writing"><p class="label">Your writing</p><p>Each question in this reading has room for your own words. Write as much or as little as comes. Over time, what you write here becomes your own story of this journey, in your voice. When you're ready, <a href="#weave">weave it into one story</a> at the end.</p><p class="wi-private">Your writing is private to you. It's kept with your free Mythograph account, so it opens on any device where you sign in, and no one else who has this link can read it.</p><p class="wi-out" hidden><a class="wi-btn" href="${signIn}">Sign in to write</a> <a class="linkish" href="${signIn}&amp;new=1">Make a free account</a></p><p class="wi-in" hidden></p><details class="wi-delete" hidden><summary>Delete my writing</summary><p>This deletes everything you've written under this reading, on every device. Your reading stays as it is. It can't be undone, so save a copy as PDF first if you'd like to keep your words.</p><p><button type="button" class="wi-del-btn">Delete my writing</button> <span class="wi-del-state"></span></p></details><p class="wi-deleted" hidden>Your writing is deleted. The boxes are empty if you'd like to begin again.</p><p class="wi-other" hidden>The writing for this reading is kept with a different Mythograph account. If it's yours, sign in with that one.</p></section>`
     : "";
-  const writingConfig = JSON.stringify({ token: input.writing?.token ?? null }).replace(/</g, "\\u003c");
+  const lifeAbout = chapters.find(c => c.key === WEAVE_START_KEY);
+  const startWords = (lifeAbout?.voice ?? []).filter(v => !/^\d\. /.test(v)).join("\n\n");
+  const weave = input.writing
+    ? `<section class="weave" id="weave"><p class="label">Weave your story</p><h2>My journey, in my own words</h2><p>This is where your answers come together. Gather everything you've written here, in the order of your reading, then shape it into one story of your journey so far. Cut, move and add until it sounds like you.</p><p>Not sure where to begin? Start from your reading's words about what your life is about, and rewrite them until they're yours.</p><p class="weave-tools" hidden><button type="button" class="wi-btn" data-weave="gather">Gather my answers</button> <button type="button" class="linkish" data-weave="start">Start from my reading's words</button></p><p class="weave-state" aria-live="polite"></p>${writeBox(WEAVE_KEY, "My journey, in my own words")}<p class="wi-private">Like the rest of your writing, your story is kept with your Mythograph account, and only you can read it.</p></section>`
+    : "";
+  const writingConfig = JSON.stringify({ token: input.writing?.token ?? null, startWords: input.writing ? startWords : "" }).replace(/</g, "\\u003c");
 
   const trackerConfig = JSON.stringify({
     initial: input.tracker?.initial ?? {},
@@ -288,6 +294,7 @@ ${toc}
 ${primer}
 ${writingIntro}
 ${html}
+${weave}
 </div>
 <script type="application/json" id="tracker-config">${trackerConfig}</script>
 <script type="application/json" id="writing-config">${writingConfig}</script>
@@ -333,11 +340,19 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .write .w-signin{font-family:"DM Sans",sans-serif;font-style:normal;font-size:.9rem;margin:0}
 .write .w-signin a,.writing-intro a{color:var(--indigo)}
 .w-print{display:none}
+.weave{max-width:760px;margin:64px auto 0;padding:40px 0 0;border-top:1px solid var(--gold)}
+.weave .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .6em}
+.weave>p{font-size:1.08rem;line-height:1.6;margin:0 0 .9em}
+.weave .weave-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.weave .linkish{border:0;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:.95rem!important}
+.weave .weave-state{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--muted);min-height:1.2em}
+.weave .write textarea{min-height:22em}
+.weave .wi-private{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--soft)}
 .writing-intro{max-width:640px;margin:48px auto;padding:22px 24px;border:1px solid var(--gold);border-radius:8px}
 .writing-intro .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .6em}
 .writing-intro p{line-height:1.6;margin:0 0 .8em}
 .writing-intro .wi-private{color:var(--muted);font-size:.95rem}
-.writing-intro .wi-btn{display:inline-block;background:var(--terra);color:#fff!important;text-decoration:none;border-radius:6px;padding:8px 16px;margin-right:12px;font-family:"DM Sans",sans-serif}
+.writing-intro .wi-btn,.weave .wi-btn{border:0;cursor:pointer;font-size:.95rem;display:inline-block;background:var(--terra);color:#fff!important;text-decoration:none;border-radius:6px;padding:8px 16px;margin-right:12px;font-family:"DM Sans",sans-serif}
 .writing-intro .wi-delete{margin-top:1em;font-family:"DM Sans",sans-serif;font-size:.9rem;color:var(--muted)}
 .writing-intro .wi-delete summary{cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .writing-intro .wi-delete p{margin:.6em 0 0}
@@ -541,7 +556,7 @@ fetch("/api/writer?token="+encodeURIComponent(tok),{credentials:"same-origin"}).
 if(!w.signedIn){showAll(".wi-out");showAll(".w-signin");return;}
 if(w.state==="someone-else"){showAll(".wi-other");return;}
 var who=document.querySelector(".wi-in");if(who){who.textContent=w.firstName?"Writing as "+w.firstName+".":"You're signed in.";who.hidden=false;}
-var resets=[],inflight=[];initDelete(tok,resets,inflight);
+var resets=[],inflight=[];initDelete(tok,resets,inflight);initWeave();
 return fetch("/api/writing?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.ok?r.json():{writing:{}};}).then(function(d){
 var saved=(d&&d.writing)||{};
 document.querySelectorAll(".write").forEach(function(box){var key=box.dataset.w,ta=box.querySelector("textarea"),st=box.querySelector(".w-state"),timer=null,last=saved[key]||"";
@@ -554,4 +569,8 @@ ta.addEventListener("blur",function(){clearTimeout(timer);save();});});});
 function initDelete(tok,resets,inflight){var d=document.querySelector(".wi-delete");if(!d)return;d.hidden=false;var btn=d.querySelector(".wi-del-btn"),st=d.querySelector(".wi-del-state"),done=document.querySelector(".wi-deleted");
 btn.addEventListener("click",function(){btn.disabled=true;st.textContent="Deleting…";Promise.all(inflight.map(function(p){return p.catch(function(){});})).then(function(){return fetch("/api/writing?token="+encodeURIComponent(tok),{method:"DELETE",credentials:"same-origin"});}).then(function(r){if(!r.ok)throw 0;resets.forEach(function(f){f();});d.open=false;st.textContent="";btn.disabled=false;if(done)done.hidden=false;}).catch(function(){btn.disabled=false;st.textContent="Couldn't delete just now. Please try again.";});});
 document.addEventListener("input",function(e){if(done&&e.target&&e.target.closest&&e.target.closest(".write"))done.hidden=true;});}
+function initWeave(){var tools=document.querySelector(".weave-tools");if(!tools)return;tools.hidden=false;var st=document.querySelector(".weave-state");var wta=document.querySelector('.write[data-w="weave"] textarea');if(!wta)return;
+function put(words,doneMsg){if(!words.trim()){st.textContent="Nothing written yet. Write under a few questions first, then come back.";return;}if(wta.value.trim()){if(!window.confirm("Your story already has words in it. Add these below what's there?"))return;wta.value=wta.value.replace(/\\s+$/,"")+"\\n\\n"+words;}else wta.value=words;wta.dispatchEvent(new Event("input"));st.textContent=doneMsg;wta.focus();}
+tools.querySelector('[data-weave="gather"]').addEventListener("click",function(){var parts=[];document.querySelectorAll(".write textarea").forEach(function(t){if(t!==wta&&t.value.trim())parts.push(t.value.trim());});put(parts.join("\\n\\n"),"Your answers are in. Now make them one story.");});
+tools.querySelector('[data-weave="start"]').addEventListener("click",function(){put(WCFG.startWords||"","Your reading's words are in. Rewrite them until they're yours.");});}
 document.addEventListener("DOMContentLoaded",initWriting);`;

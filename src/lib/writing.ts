@@ -5,14 +5,15 @@
 import { LIFE_QUESTIONS_SECTIONS, SIGN_QUESTIONS, SPHERE_QUESTIONS, signWritingKey, sphereWritingKey, type SignPlanet } from "./cosmic-core/index.js";
 import type { Purchase } from "./purchases.js";
 import { writerState } from "./mythograph-account.js";
+import { MAX_WEAVE, WEAVE_KEY } from "./reading/weave.js";
 
 export const MAX_ANSWER = 20000;
 
 const KEYS = new Set([...LIFE_QUESTIONS_SECTIONS.map((s) => s.key), ...Object.keys(SPHERE_QUESTIONS).map(sphereWritingKey),
-  ...(Object.keys(SIGN_QUESTIONS) as SignPlanet[]).map(signWritingKey),
+  ...(Object.keys(SIGN_QUESTIONS) as SignPlanet[]).map(signWritingKey), WEAVE_KEY,
 ]);
 
-/** Only a chapter heading of the reading, a Gene Keys sphere or a sign question can hold writing. */
+/** Only a chapter heading of the reading, a Gene Keys sphere, a sign question or her woven story can hold writing. */
 export function isWritingKey(key: unknown): key is string {
   return typeof key === "string" && KEYS.has(key);
 }
@@ -34,7 +35,7 @@ export type SaveOutcome =
  */
 export function saveAnswer(purchase: Pick<Purchase, "writing" | "writerId">, userId: string, key: unknown, text: unknown, now = new Date()): SaveOutcome {
   if (!isWritingKey(key)) return { ok: false, status: 400, error: "Unknown question" };
-  if (typeof text !== "string" || text.length > MAX_ANSWER) return { ok: false, status: 400, error: "Too long" };
+  if (typeof text !== "string" || text.length > (key === WEAVE_KEY ? MAX_WEAVE : MAX_ANSWER)) return { ok: false, status: 400, error: "Too long" };
   const state = writerState(purchase, userId);
   if (state === "someone-else") return { ok: false, status: 403, error: "This writing belongs to another account" };
   const writing = { ...(purchase.writing ?? {}) };
