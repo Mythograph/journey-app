@@ -49,6 +49,7 @@ src/
       save-narrative.ts         POST — internal callback (shared-secret) the bg function calls to persist text (+ chart snapshot)
       tracker.ts                GET/POST ?token — the reader's four-week tracker entries, stored on the purchase
       writer.ts                 GET ?token — is the reader signed in with their Mythograph account, and is this reading's writing theirs
+      writing.ts                GET ?token / POST {token,key,text} — the reader's answers under each question; signed-in writer only
     account/sign-in.ts          "Sign in to write": keeps the token in a 30-min cookie here, opens the account's sign-in page
     account/back.ts             Where sign-in returns: back to /journey/<token>#writing
     test-reading.ts             Private free test path: /test-reading?key=TEST_READING_KEY (&format=classic). 404 without the key. Creates an unpaid test purchase (format forced, no narrative email)
@@ -56,6 +57,7 @@ src/
   lib/
     purchases.ts                Purchase type, HMAC token creation, Netlify Blobs storage (Map fallback in dev)
     narrative.ts                App-level orchestrator: chart → cosmic-core builder (format per READING_FORMAT) → normalize → (optional polish, classic only)
+    writing.ts                  The reader's answers (purchase.writing), keyed by Life Questions section; first writer claims the reading
     mythograph-account.ts       Who is signed in (free Mythograph account, shared cookie on mythograph.co) and whose writing a reading holds
     story-loom-bridge.ts        Signed closing note bridging Life Questions readings to Story Loom (app layer, not cosmic-core)
     reading/chart-snapshot.ts   ChartSnapshot (saved with each Life Questions reading) + adapters to profile/Gene Keys/activations
