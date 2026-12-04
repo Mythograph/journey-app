@@ -24,6 +24,7 @@ import {
   sphereKeyQuestion,
   sphereWritingKey,
   SIGN_QUESTIONS,
+  SIGN_EXAMPLES,
   SIGN_CHAPTERS,
   SIGN_NAMES,
   SIGN_PLANET_NAMES,
@@ -211,7 +212,7 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
     const signPlanet = (Object.keys(SIGN_CHAPTERS) as SignPlanet[]).find(k => SIGN_CHAPTERS[k] === ch.key);
     const sign = signPlanet ? input.signs?.[signPlanet] : undefined;
     const signQ = signPlanet && sign != null ? SIGN_QUESTIONS[signPlanet][sign] : "";
-    const more = signQ ? `<div class="more-q"><p class="label">And one more</p><p>${esc(signQ)}</p>${writeBox(signWritingKey(signPlanet!), ch.title)}</div>` : "";
+    const more = signQ ? `<div class="more-q"><p class="label">And one more</p><p>${esc(signQ)}</p><p class="sp-ex">${esc(SIGN_EXAMPLES[signPlanet!][sign!])}</p>${writeBox(signWritingKey(signPlanet!), ch.title)}</div>` : "";
     const prompt = ch.prompt || more ? `<aside class="prompt">${ch.prompt ? `<p class="label">To write with</p><p>${esc(ch.prompt)}</p>${write}` : ""}${more}</aside>` : "";
     const signNote = signQ ? `<p class="sign-note">Your ${SIGN_PLANET_NAMES[signPlanet!]} is in ${SIGN_NAMES[sign!]}. The question under "And one more" comes from there.</p>` : "";
     let chart = "";
@@ -359,7 +360,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
 .sp-write{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .sp-write summary{cursor:pointer;font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--indigo)}
 .sp-write .sp-q{font-style:italic;margin:.6em 0 0}
-.sp-write .sp-ex{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--muted);margin:.3em 0 0}
+.sp-write .sp-ex,.more-q .sp-ex{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--muted);margin:.3em 0 0}
 .sp-write .write{margin-top:.6em}
 .sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sp-label{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;color:var(--ink)}

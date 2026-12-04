@@ -60,10 +60,12 @@ test("each Gene Keys sphere's writing has its own key", () => {
 });
 
 test("sign questions: 12 per planet, keys accepted, no sign or chart words in a question", async () => {
-  const { SIGN_QUESTIONS, SIGN_NAMES, signWritingKey, signIndex } = await import("../src/lib/cosmic-core/index.js");
+  const { SIGN_QUESTIONS, SIGN_EXAMPLES, SIGN_NAMES, signWritingKey, signIndex } = await import("../src/lib/cosmic-core/index.js");
   const { isWritingKey } = await import("../src/lib/writing.js");
   for (const planet of ["venus", "mars"] as const) {
     assert.equal(SIGN_QUESTIONS[planet].length, 12);
+    assert.equal(SIGN_EXAMPLES[planet].length, 12);
+    for (const e of SIGN_EXAMPLES[planet]) assert.ok(!e.includes("—") && !SIGN_NAMES.some((n) => e.includes(n)), e);
     assert.ok(isWritingKey(signWritingKey(planet)));
     for (const q of SIGN_QUESTIONS[planet]) {
       for (const w of [...SIGN_NAMES, "Venus", "Mars", "sign", "chart", "planet", "—"]) assert.ok(!q.includes(w), `${planet}: "${w}" in ${q}`);

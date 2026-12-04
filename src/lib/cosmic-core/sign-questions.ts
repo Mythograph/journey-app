@@ -47,6 +47,38 @@ const MARS: string[] = [
 
 export const SIGN_QUESTIONS: Record<SignPlanet, string[]> = { venus: VENUS, mars: MARS };
 
+/** A small example under each question, in sign order, so a reader sees how ordinary an answer can be. */
+export const SIGN_EXAMPLES: Record<SignPlanet, string[]> = {
+  venus: [
+    "For instance: I fall for new projects in a weekend, and I'm learning to stay once the excitement wears off.",
+    "For instance: fresh bread and my grandmother's quilt. I only let myself enjoy them on holidays.",
+    "For instance: late-night talks with my sister, when one idea leads to five others.",
+    "For instance: I cook for everyone when they're sick. When I'm sick, I tell no one.",
+    "For instance: I spent a month on my friend's wedding speech. I wanted her to feel how much I love her.",
+    "For instance: I remember how everyone takes their coffee. Nobody has ever mentioned it.",
+    "For instance: I can't stand watching someone get talked over at the table. I always find a way to bring them back in.",
+    "For instance: there are three people I'd call at 3am, and it took years for each of them to get there.",
+    "For instance: I love travelling alone, and I've never felt I needed a reason for it.",
+    "For instance: I've kept the same garden for twelve years. Tending it is how I love the place I live.",
+    "For instance: the people at my volunteer shift. We're all a bit odd, and we all care about the same river.",
+    "For instance: certain songs make me cry, and I can't say why. In love I sometimes forget what I want.",
+  ],
+  mars: [
+    "For instance: I snap fast and forget it by lunch. I signed up for a marathon the same day I heard about it.",
+    "For instance: I saved for a piano for six years. When my boss sets a sudden deadline, I dig my heels in.",
+    "For instance: I hint that I'd like a raise instead of asking. When I'm angry, I get sarcastic.",
+    "For instance: I'd stand up to anyone who was unkind to my kids. When I'm hurt myself, I go quiet for days.",
+    "For instance: I want to sing on a real stage. When nobody thanks me, I sulk.",
+    "For instance: I'll redo a whole spreadsheet so it's right. When I'm angry, I mostly turn it on myself.",
+    "For instance: I tell my partner I don't mind where we eat, then feel resentful all evening.",
+    "For instance: I want to write a book and haven't told anyone. When I'm angry, I go very still.",
+    "For instance: I'd march for clean water any day. In a job that feels pointless, I can barely get out of bed.",
+    "For instance: I'm two years into a five-year plan to open a bakery. I learned early that rest had to be earned.",
+    "For instance: I'll speak up for my neighbours at a council meeting, and almost never for myself. Being told to fit in makes me dig in.",
+    "For instance: the best things in my life came when I stopped pushing. When I don't let my anger out, it turns into tiredness.",
+  ],
+};
+
 /** Which chapter each planet's question sits in. */
 export const SIGN_CHAPTERS: Record<SignPlanet, string> = {
   venus: "HOW DOES WHAT I CARRY COME OUT",
