@@ -61,7 +61,7 @@ src/
     mythograph-account.ts       Who is signed in (free Mythograph account, shared cookie on mythograph.co) and whose writing a reading holds
     story-loom-bridge.ts        Signed closing note bridging Life Questions readings to Story Loom (app layer, not cosmic-core)
     reading/chart-snapshot.ts   ChartSnapshot (saved with each Life Questions reading) + adapters to profile/Gene Keys/activations
-    reading/life-questions-reading.ts  Renders a Life Questions reading as a full HTML page (spreads, chapter strip, bodygraphs, GK maps, tracker, print/PDF)
+    reading/life-questions-reading.ts  Renders a Life Questions reading as a full HTML page (spreads, chapter strip with a gold dot where the reader has written, bodygraphs, GK maps, tracker, print/PDF)
     narrative-template.txt      Reference copy of the original narrative structure (not imported)
     cosmic-core/                ★ SINGLE SOURCE OF TRUTH (shared with Story Loom) — see below
     chart-engine/               Self-hosted HD chart calculator — see below

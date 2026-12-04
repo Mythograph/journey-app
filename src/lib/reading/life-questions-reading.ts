@@ -419,6 +419,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
 .toc a .tn{font-family:"Playfair Display",serif;font-size:.72rem;color:var(--terra)}
 .toc a.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .toc a.on .tn{color:var(--gold)}
+.toc a.w-done::after{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold)}
 .chapter{scroll-margin-top:72px}
 @media print{.toc{display:none}}
 .thread{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.6;max-width:640px;margin:1.4em auto 0;color:var(--muted)}
@@ -493,6 +494,7 @@ function printReading(){fillWritingForPrint();var opened=[];document.querySelect
 var WCFG={};try{WCFG=JSON.parse(document.getElementById("writing-config").textContent||"{}")}catch(e){}
 function fillWritingForPrint(){document.querySelectorAll(".write").forEach(function(w){var t=w.querySelector("textarea"),p=w.querySelector(".w-print");if(!t||!p)return;p.textContent="";if(t.value.trim()){t.value.split(/\\n\\s*\\n/).forEach(function(par){var el=document.createElement("p");el.textContent=par;p.appendChild(el);});}});}
 window.addEventListener("beforeprint",fillWritingForPrint);
+function markWritten(box,has){var ch=box.closest(".chapter");if(!ch)return;var a=document.querySelector('.toc a[data-ch="'+ch.id+'"]');if(!a)return;a.classList.toggle("w-done",!!has);var t=a.getAttribute("title")||"";t=t.replace(/ · written in$/,"");a.setAttribute("title",has?t+" · written in":t);if(has)a.setAttribute("aria-label",t+", written in");else a.removeAttribute("aria-label");}
 function showAll(sel){document.querySelectorAll(sel).forEach(function(el){el.hidden=false;});}
 function initWriting(){if(!WCFG.token)return;var tok=WCFG.token;
 fetch("/api/writer?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.json();}).then(function(w){
@@ -503,9 +505,9 @@ var resets=[],inflight=[];initDelete(tok,resets,inflight);
 return fetch("/api/writing?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.ok?r.json():{writing:{}};}).then(function(d){
 var saved=(d&&d.writing)||{};
 document.querySelectorAll(".write").forEach(function(box){var key=box.dataset.w,ta=box.querySelector("textarea"),st=box.querySelector(".w-state"),timer=null,last=saved[key]||"";
-ta.value=last;box.querySelector(".w-box").hidden=false;
-function save(){var text=ta.value;if(text===last)return;st.textContent="Saving…";var p=fetch("/api/writing",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,key:key,text:text})}).then(function(r){if(r.ok){last=text;st.textContent="Saved";}else if(r.status===401){st.textContent="You've been signed out. Your words are still here; sign in again to keep them.";}else{st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);}}).catch(function(){st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);});inflight.push(p);}
-resets.push(function(){clearTimeout(timer);last="";ta.value="";st.textContent="";});
+ta.value=last;box.querySelector(".w-box").hidden=false;markWritten(box,last.trim());
+function save(){var text=ta.value;if(text===last)return;st.textContent="Saving…";var p=fetch("/api/writing",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,key:key,text:text})}).then(function(r){if(r.ok){last=text;st.textContent="Saved";markWritten(box,text.trim());}else if(r.status===401){st.textContent="You've been signed out. Your words are still here; sign in again to keep them.";}else{st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);}}).catch(function(){st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);});inflight.push(p);}
+resets.push(function(){clearTimeout(timer);last="";ta.value="";st.textContent="";markWritten(box,false);});
 ta.addEventListener("input",function(){st.textContent="";clearTimeout(timer);timer=setTimeout(save,1000);});
 ta.addEventListener("blur",function(){clearTimeout(timer);save();});});});
 }).catch(function(){});}
