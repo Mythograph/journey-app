@@ -137,3 +137,20 @@ test("the reading page ends with Weave your story, seeded from What is my life a
   assert.ok(!plain.includes('id="weave"'));
   assert.ok(!plain.includes("startWords\":\"I"));
 });
+
+test("no writing prompt tells her how much to write, in new or older readings", async () => {
+  const { buildLifeQuestionsNarrative, normalizeGrammar } = await import("../src/lib/cosmic-core/index.js");
+  const { renderLifeQuestionsDocument } = await import("../src/lib/reading/life-questions-reading.js");
+  const { activations, profile, geneKeys } = await import("../scripts/fixtures/sample-manifestor-41.js");
+  const text = normalizeGrammar(buildLifeQuestionsNarrative({ profile, geneKeys, activations }));
+  const older = text.replace("someone else's pattern?", "someone else's pattern? One honest sentence for each.");
+  assert.notEqual(older, text);
+  for (const t of [text, older]) {
+    const html = renderLifeQuestionsDocument({
+      text: t, profile, geneKeys, activations, writing: { token: "jny_test" },
+      bodygraph: { definedCenters: new Set(), definedChannels: [], personalityGates: new Set(), designGates: new Set() },
+    });
+    assert.ok(!html.includes("One honest sentence for each"));
+    assert.ok(!/Step \d of 5 · \d+ minutes/.test(html));
+  }
+});

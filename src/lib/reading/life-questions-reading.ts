@@ -115,7 +115,7 @@ function parseChapters(text: string): Chapter[] {
     if (line.startsWith(NOTE_MARKER)) { ch.note = line.slice(NOTE_MARKER.length); continue; }
     if (line.startsWith(WHATIS_MARKER)) { ch.whatIs = line.slice(WHATIS_MARKER.length).replace(/\n/g, " "); continue; }
     if (line.startsWith(DETAIL_MARKER)) ch.detail.push(line.slice(DETAIL_MARKER.length).replace(/\n/g, " "));
-    else if (line.startsWith(REFLECTION_MARKER)) ch.prompt = line.slice(REFLECTION_MARKER.length);
+    else if (line.startsWith(REFLECTION_MARKER)) ch.prompt = line.slice(REFLECTION_MARKER.length).replace(" One honest sentence for each.", ""); // readings made before 4 Dec 2026 still hold it (no length cues on writing)
     else ch.voice.push(line.replace(/\n/g, " "));
   }
   return chapters;

@@ -139,11 +139,11 @@ export const LIFE_QUESTIONS_SECTIONS: LifeQuestionSection[] = [
   { key: "WHAT IS MY GENIUS",                 title: "What is my genius?",                           part: "Where I Belong", term: "Gene Keys · Activation Sequence" , tab: "Genius" },
   { key: "HOW DO I LOVE AND CONNECT",         title: "How do I love and connect?",                   part: "Where I Belong", term: "Gene Keys · Venus Sequence" , tab: "Heart" },
   { key: "WHAT DO I OFFER THE WORLD",         title: "What do I offer the world?",                   part: "Where I Belong", term: "Gene Keys · Pearl Sequence" , tab: "Contribution" },
-  { key: "WHERE AM I NOW",                    title: "Where am I now?",                              part: "Writing It Forward", term: "Step 1 of 5 · 10 minutes" , tab: "Where I am" },
-  { key: "WHAT TRIES TO STOP ME",             title: "What tries to stop me?",                       part: "Writing It Forward", term: "Step 2 of 5 · 10 minutes" , tab: "What stops me" },
+  { key: "WHERE AM I NOW",                    title: "Where am I now?",                              part: "Writing It Forward", term: "Step 1 of 5" , tab: "Where I am" },
+  { key: "WHAT TRIES TO STOP ME",             title: "What tries to stop me?",                       part: "Writing It Forward", term: "Step 2 of 5" , tab: "What stops me" },
   { key: "WHAT IS MY EXPERIMENT",             title: "What's my experiment?",                        part: "Writing It Forward", term: "Step 3 of 5 · four weeks" , tab: "My experiment" },
   { key: "WHAT IS MY FIRST STEP",             title: "What's my first step?",                        part: "Writing It Forward", term: "Step 4 of 5 · this week" , tab: "First step" },
-  { key: "WHAT SENTENCE WILL I CARRY",        title: "What sentence will I carry?",                  part: "Writing It Forward", term: "Step 5 of 5 · 5 minutes" , tab: "My sentence" },
+  { key: "WHAT SENTENCE WILL I CARRY",        title: "What sentence will I carry?",                  part: "Writing It Forward", term: "Step 5 of 5" , tab: "My sentence" },
 ];
 
 // ─── Static copy ──────────────────────────────────────────────────────────────
@@ -382,7 +382,7 @@ const PROMPTS: Record<string, (p: HumanDesignProfile) => string> = {
   "WHAT DO I OFFER THE WORLD": () =>
     "What would I offer if I weren't trying to prove anything? Where do people already recognize me for it?",
   "WHERE AM I NOW": () =>
-    "Where can I already see my design at work in my life? Where am I still living by someone else's pattern? One honest sentence for each.",
+    "Where can I already see my design at work in my life? Where am I still living by someone else's pattern?",
   "WHAT TRIES TO STOP ME": () =>
     "What exact sentence does that voice say? Write it in quotes, the way it actually sounds. Then name the one thing in my life it's keeping me from starting.",
   "WHAT IS MY EXPERIMENT": () =>
