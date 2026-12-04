@@ -194,7 +194,7 @@ export const SPHERE_LINE_EXPRESSIONS: Record<string, Record<number, SphereLineEx
   core: {
     1: { name: "Repression Healed Through Honesty", description: "I tend to hold suffering inside and avoid feeling how much it affects me, closing my inner world off from myself and others. Honesty heals it, especially honesty with myself." },
     2: { name: "Denial Healed Through Ease", description: "In the shadow, I deny my pain, blame others for it, or let anger burst out. Healing comes from allowing my anger and giving it a creative outlet." },
-    3: { name: "Shame Healed Through Humour", description: "I can feel ashamed of how blind I've been to my own pain and patterns, and overachieve to cover it. Self-love and vulnerability open a gentle humor that heals me." },
+    3: { name: "Shame Healed Through Humor", description: "I can feel ashamed of how blind I've been to my own pain and patterns, and overachieve to cover it. Self-love and vulnerability open a gentle humor that heals me." },
     4: { name: "Rejection Healed Through Gentleness", description: "I can reject people before they reject me, and much of my shadow plays out in relationships. Being gentle with myself and my hurt, so I don't feel the need to armor up, is what heals." },
     5: { name: "Guilt Healed Through Forgiveness", description: "I carry guilt around power, whether I feel powerless or use power over others, and it can show up as manipulation or guilt-tripping. Forgiving myself and others is the key to healing." },
     6: { name: "Separation Healed Through Care", description: "I may be highly sensitive and feel cut off from the world, so I've learned to care for myself first. Healing comes when I care for myself in order to care for the world, and when I let other people care for me." },
@@ -219,7 +219,7 @@ export const SPHERE_LINE_EXPRESSIONS: Record<string, Record<number, SphereLineEx
   brand: {
     1: { name: "Boldness", description: "My energy shows people it's safe to be different. I find my footing through quiet, persistent pursuit of whatever I'm curious about." },
     2: { name: "Passion", description: "My energy shows people how to be passionate and safe in their work. My creative process is unique, often more than I realize, and others help draw it out of me." },
-    3: { name: "Humour", description: "My energy shows people how to laugh at their mistakes and feel safe trying new ways of doing things. I find joy in new experiences and in reflecting on them." },
+    3: { name: "Humor", description: "My energy shows people how to laugh at their mistakes and feel safe trying new ways of doing things. I find joy in new experiences and in reflecting on them." },
     4: { name: "Feeling", description: "My energy lets people feel deeply and shows them it's safe to feel. I create heart-opening experiences, and I find truth in connecting with people emotionally and meaningfully." },
     5: { name: "Wisdom", description: "My energy offers wisdom and practical solutions that help people feel secure. I find purpose in insight that solves real problems." },
     6: { name: "Vision", description: "My energy helps people become self-reliant. I teach the why and the how, and I see most clearly from a little distance." },

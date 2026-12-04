@@ -139,7 +139,7 @@ export function buildClosingModule(
   const lwFreq = lwGate ? GENE_KEY_FREQUENCIES[lwGate] : null;
   const lwRef = lwGate ? `Gate ${lwGate}${lwName ? `, ${lwName}` : ""}` : "my Life's Work";
 
-  // The segue opens THE PEN, because the render layer only sets apart recognised
+  // The segue opens THE PEN, because the render layer only sets apart recognized
   // section headings. If you want it more separated, give it its own SECTION_META
   // entry instead.
   const thePen = `THE PEN

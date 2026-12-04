@@ -49,7 +49,7 @@ export const HD_BODIES = [
 // Chiron is calculated and carried on the chart because the narrative's Abyss
 // section is written on it, but it is not part of Human Design. It must never
 // reach the derivation chain: a 14th body activates two extra gates, which
-// invents channels, which defines centres, which silently changes type and
+// invents channels, which defines centers, which silently changes type and
 // authority. Read gates through mechanicalGates(), never off the raw list.
 const PLANET_ORDER = [...HD_BODIES, "Chiron"] as const;
 
@@ -62,7 +62,7 @@ export function toActivations(lons: PlanetaryLongitudes): PlanetActivation[] {
   });
 }
 
-/** The gates that count toward channels, centres, type and authority. */
+/** The gates that count toward channels, centers, type and authority. */
 export function mechanicalGates(activations: PlanetActivation[]): Set<number> {
   return new Set(
     activations.filter((a) => HD_BODY_SET.has(a.planet)).map((a) => a.gate),
