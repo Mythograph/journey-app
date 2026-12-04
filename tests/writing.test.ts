@@ -128,6 +128,7 @@ test("the reading page ends with Weave your story, seeded from What is my life a
   assert.ok(html.includes('id="weave"'));
   assert.ok(html.includes('data-w="weave"'));
   assert.ok(html.indexOf('id="weave"') > html.lastIndexOf('class="chapter'));
+  assert.ok(html.includes('data-weave="md"') && html.includes('data-weave="pdf"'), "both downloads");
   const cfg = JSON.parse(html.match(/<script type="application\/json" id="writing-config">([\s\S]*?)<\/script>/)![1]);
   assert.ok(cfg.startWords.length > 100);
   assert.ok(/\bI\b/.test(cfg.startWords), "first person");
