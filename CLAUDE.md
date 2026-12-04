@@ -57,7 +57,7 @@ src/
   lib/
     purchases.ts                Purchase type, HMAC token creation, Netlify Blobs storage (Map fallback in dev)
     narrative.ts                App-level orchestrator: chart → cosmic-core builder (format per READING_FORMAT) → normalize → (optional polish, classic only)
-    writing.ts                  The reader's answers (purchase.writing), keyed by Life Questions section; first writer claims the reading
+    writing.ts                  The reader's answers (purchase.writing), keyed by Life Questions section or Gene Keys sphere; first writer claims the reading
     mythograph-account.ts       Who is signed in (free Mythograph account, shared cookie on mythograph.co) and whose writing a reading holds
     story-loom-bridge.ts        Signed closing note bridging Life Questions readings to Story Loom (app layer, not cosmic-core)
     reading/chart-snapshot.ts   ChartSnapshot (saved with each Life Questions reading) + adapters to profile/Gene Keys/activations
@@ -107,6 +107,10 @@ into a shared package that **both** journey-app and the Story Loom app depend on
   shadow/gift moments for all 64 gates), `primer.ts` (the
   "New to Human Design and Gene Keys?" explainer), `village.ts` (Gene Keys
   sequences as structured views: one chapter per sequence, drawn as a map).
+  `sphere-questions.ts` (a "Write about this" fold on each of the 14 sphere
+  cards: the sphere's own first-person question plus one from its shadow and
+  gift, saved as writing under `sphere:<sequence>.<sphere>`; drafts for
+  Cléa's voice read, 4 Dec 2026).
   The reading opens with a "What matters most" summary and closes with five
   "Writing It Forward" steps built around a personalized four-week experiment
   (strategy, authority and not-self practices; `experimentPractices()` also

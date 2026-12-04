@@ -19,6 +19,9 @@ import {
   lifeQuestionsFocus,
   buildPrimerCards,
   villageViews,
+  SPHERE_QUESTIONS,
+  sphereKeyQuestion,
+  sphereWritingKey,
   experimentPractices,
   toSecondPerson,
   type Activation,
@@ -123,6 +126,15 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
   const partThreads = lifeQuestionsPartThreads(profile, geneKeys);
   const views = villageViews(geneKeys);
 
+  const writeBox = (key: string, title: string): string => input.writing
+    ? `<div class="write" data-w="${esc(key)}"><p class="w-signin" hidden><a href="/account/sign-in?token=${encodeURIComponent(input.writing.token)}">Sign in to write here</a></p><div class="w-box" hidden><textarea rows="5" aria-label="My answer: ${esc(title)}" placeholder="Write here, as much or as little as comes."></textarea><p class="w-state" aria-live="polite"></p></div><div class="w-print"></div></div>`
+    : "";
+  const sphereWrite = (sp: { id: string; label: string; shadow: string; gift: string; repeat: boolean }): string => {
+    const q = SPHERE_QUESTIONS[sp.id];
+    if (!q || !input.writing) return "";
+    const qs = [q, ...(sp.repeat ? [] : [sphereKeyQuestion(sp.shadow, sp.gift)])];
+    return `<details class="sp-write"><summary>Write about this</summary>${qs.map(x => `<p class="sp-q">${esc(x)}</p>`).join("")}${writeBox(sphereWritingKey(sp.id), sp.label)}</details>`;
+  };
   const sequenceMap = (key: string): string => {
     const v = views.find(x => x.key === key);
     if (!v) return "";
@@ -131,11 +143,11 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
       if (st.kind === "pathway") return `<div class="path"><span class="path-name">${esc(st.pathway.name.replace(/^The /, ""))}</span><p>${you(st.pathway.line)}</p></div>`;
       const sp = st.sphere;
       const line = sp.line ? `<span class="gk-line">Line ${sp.line}${sp.lineName ? ` · ${esc(sp.lineName)}` : ""}</span>` : "";
-      if (sp.repeat) return `<div class="sphere repeat"><div class="sp-head"><span class="sp-label">${esc(sp.label)}</span><span class="gk">GK ${sp.gate}</span></div><p class="sp-note">${you(sp.note)}.</p></div>`;
+      if (sp.repeat) return `<div class="sphere repeat"><div class="sp-head"><span class="sp-label">${esc(sp.label)}</span><span class="gk">GK ${sp.gate}</span></div><p class="sp-note">${you(sp.note)}.</p>${sphereWrite(sp)}</div>`;
       return `<div class="sphere"><div class="sp-head"><span class="sp-label">${esc(sp.label)}</span><span class="gk">GK ${sp.gate}</span></div>` +
         `<p class="sp-note">${you(sp.note)} ${line}</p>` +
         `<div class="spectrum"><span><small>Shadow</small>${esc(sp.shadow)}</span><i>›</i><span class="gift"><small>Gift</small>${esc(sp.gift)}</span><i>›</i><span><small>Siddhi</small>${esc(sp.siddhi)}</span></div>` +
-        (sp.lineText ? `<p class="sp-line">${you(sp.lineText)}</p>` : "") + `</div>`;
+        (sp.lineText ? `<p class="sp-line">${you(sp.lineText)}</p>` : "") + sphereWrite(sp) + `</div>`;
     }).join("")}</div>`;
   };
 
@@ -185,9 +197,7 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
       if (label) return `<p class="glance"><span>${esc(label[1])}</span>${esc(label[2])}</p>`;
       return `<p class="${j === 0 && hasChart ? "mirror" : "say"}">${esc(v)}</p>`;
     }).join("");
-    const write = input.writing && ch.prompt
-      ? `<div class="write" data-w="${esc(ch.key)}"><p class="w-signin" hidden><a href="/account/sign-in?token=${encodeURIComponent(input.writing.token)}">Sign in to write here</a></p><div class="w-box" hidden><textarea rows="5" aria-label="My answer: ${esc(ch.title)}" placeholder="Write here, as much or as little as comes."></textarea><p class="w-state" aria-live="polite"></p></div><div class="w-print"></div></div>`
-      : "";
+    const write = ch.prompt ? writeBox(ch.key, ch.title) : "";
     const prompt = ch.prompt ? `<aside class="prompt"><p class="label">To write with</p><p>${esc(ch.prompt)}</p>${write}</aside>` : "";
     let chart = "";
     if (hasChart) {
@@ -290,7 +300,7 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .solo .voice{max-width:720px;margin:0 auto}
 .solo .say{font-size:1.15rem}
 .prompt{background:var(--panel);border-radius:6px;padding:18px 20px;margin-top:1.6em}
-.prompt .label,.chart summary,.chart .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .5em}
+.prompt .label,.chart>summary,.chart .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .5em}
 .prompt p{margin:0;font-style:italic;font-size:1.05rem;line-height:1.55}
 .write{margin-top:14px}
 .write textarea{width:100%;font:inherit;font-style:normal;font-size:1rem;line-height:1.6;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;resize:vertical;min-height:8em}
@@ -312,10 +322,10 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .writing-intro .wi-deleted{font-family:"DM Sans",sans-serif;font-size:.9rem;margin-top:.6em}
 @media print{.write .w-signin,.write .w-box,.writing-intro{display:none!important}.w-print{display:block}.w-print p{font-style:normal;margin:.6em 0 0}}
 .chart{font-family:"DM Sans",sans-serif;font-size:15.5px;line-height:1.65;color:var(--muted)}
-.chart summary{cursor:pointer;list-style:none;padding:10px 0;border-top:1px dashed var(--gold)}
-.chart summary::-webkit-details-marker{display:none}
-.chart summary::after{content:" +";color:var(--gold)}
-.chart[open] summary::after{content:" –"}
+.chart>summary{cursor:pointer;list-style:none;padding:10px 0;border-top:1px dashed var(--gold)}
+.chart>summary::-webkit-details-marker{display:none}
+.chart>summary::after{content:" +";color:var(--gold)}
+.chart[open]>summary::after{content:" –"}
 .chart p{margin:0 0 1em}
 .graph{margin:4px 0 22px;background:#fafaf7;border:1px solid var(--line);border-radius:8px;padding:14px}
 .graph svg{display:block;width:100%;max-width:430px!important;height:auto;margin:0 auto}
@@ -326,7 +336,12 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
 .seq{display:flex;flex-direction:column;align-items:stretch}
 .seq-title{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
 .sphere{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.sphere.repeat{opacity:.75;padding:10px 16px}
+.sphere.repeat{padding:10px 16px}
+.sphere.repeat>.sp-head,.sphere.repeat>.sp-note{opacity:.75}
+.sp-write{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.sp-write summary{cursor:pointer;font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--indigo)}
+.sp-write .sp-q{font-style:italic;margin:.6em 0 0}
+.sp-write .write{margin-top:.6em}
 .sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sp-label{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;color:var(--ink)}
 .gk{font-size:.72rem;font-weight:500;letter-spacing:.08em;color:#fff;background:var(--terra);border-radius:999px;padding:2px 9px;white-space:nowrap}
@@ -438,8 +453,8 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
   .chapter{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:start;min-height:80vh;padding:80px 0}
   .voice{position:sticky;top:40px}
   .chart{background:var(--panel);border-radius:10px;padding:28px 30px}
-  .chart summary{pointer-events:none;border-top:none;padding-top:0}
-  .chart summary::after{content:""}
+  .chart>summary{pointer-events:none;border-top:none;padding-top:0}
+  .chart>summary::after{content:""}
   .solo{grid-template-columns:1fr;min-height:auto}
 }
 
@@ -463,8 +478,8 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
   html:not(.print-tracker) .chapter{display:block;min-height:0;padding:28px 0 8px;border-top:1px solid #e3dccf}
   html:not(.print-tracker) .chapter h2,html:not(.print-tracker) .chapter .num{break-after:avoid;break-inside:avoid}
   html:not(.print-tracker) .graph,html:not(.print-tracker) .card,html:not(.print-tracker) .glance,html:not(.print-tracker) .whatis,html:not(.print-tracker) .mirror,html:not(.print-tracker) .tp-practice,html:not(.print-tracker) .tp-week,html:not(.print-tracker) .chart p{break-inside:avoid}
-  html:not(.print-tracker) .chart summary{border:none;padding:0 0 6px}
-  html:not(.print-tracker) .chart summary::after{content:""}
+  html:not(.print-tracker) .chart>summary{border:none;padding:0 0 6px}
+  html:not(.print-tracker) .chart>summary::after{content:""}
   html:not(.print-tracker) .graph{padding:8px;margin:6px 0 14px}
   html:not(.print-tracker) .primer{break-after:page}
   html:not(.print-tracker) .tracker{break-before:page}

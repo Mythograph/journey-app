@@ -20,3 +20,4 @@ export * from "./life-questions.js";
 export * from "./gate-moments.js";
 export * from "./primer.js";
 export * from "./village.js";
+export * from "./sphere-questions.js";

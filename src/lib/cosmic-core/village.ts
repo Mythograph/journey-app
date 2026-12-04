@@ -15,6 +15,8 @@ import {
 } from "./gene-keys.js";
 
 export interface SphereView {
+  /** `${sequence}.${lineKey}`, e.g. "venus.purpose"; keys its writing question. */
+  id: string;
   label: string;
   note: string;
   gate: number;
@@ -71,6 +73,7 @@ export function villageViews(gk: GeneKeysProfile): SequenceView[] {
       const repeat = seen.has(key);
       seen.add(key);
       return {
+        id: `${seq.key}.${sp.lineKey}`,
         label: sp.label,
         note: sp.note,
         gate,

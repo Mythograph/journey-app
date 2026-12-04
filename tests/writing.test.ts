@@ -52,3 +52,9 @@ test("the writer can delete all her writing, and her account is let go from the 
 test("no one else can delete her writing", () => {
   assert.equal(deleteWriting({ writerId: "u_1" }, "u_2").ok, false);
 });
+
+test("each Gene Keys sphere's writing has its own key", () => {
+  assert.ok(isWritingKey("sphere:venus.core"));
+  assert.ok(isWritingKey("sphere:pearl.vocation"));
+  assert.equal(isWritingKey("sphere:venus.nope"), false);
+});
