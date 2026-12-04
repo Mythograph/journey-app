@@ -40,6 +40,7 @@ import { renderBodygraph } from "../chart-engine/render.js";
 import type { CenterName } from "../chart-engine/types.js";
 import type { ClosingNote } from "../story-loom-bridge.js";
 import { WEAVE_KEY, WEAVE_START_KEY } from "./weave.js";
+import { CHART_WORD_PATTERNS } from "../chart-words.js";
 
 export interface LifeQuestionsDocumentInput {
   text: string;
@@ -270,9 +271,9 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
   const lifeAbout = chapters.find(c => c.key === WEAVE_START_KEY);
   const startWords = (lifeAbout?.voice ?? []).filter(v => !/^\d\. /.test(v)).join("\n\n");
   const weave = input.writing
-    ? `<section class="weave" id="weave"><p class="label">Weave your story</p><h2>My journey, in my own words</h2><p>This is where your answers come together. Gather everything you've written here, in the order of your reading, then shape it into one story of your journey so far. Cut, move and add until it sounds like you.</p><p>Not sure where to begin? Start from your reading's words about what your life is about, and rewrite them until they're yours.</p><p class="weave-tools" hidden><button type="button" class="wi-btn" data-weave="gather">Gather my answers</button> <button type="button" class="linkish" data-weave="start">Start from my reading's words</button></p><p class="weave-state" aria-live="polite"></p>${writeBox(WEAVE_KEY, "My journey, in my own words")}<p class="wi-private">Like the rest of your writing, your story is kept with your Mythograph account, and only you can read it.</p></section>`
+    ? `<section class="weave" id="weave"><p class="label">Weave your story</p><h2>My journey, in my own words</h2><p>This is where your answers come together. Gather everything you've written here, in the order of your reading, then shape it into one story of your journey so far. Cut, move and add until it sounds like you.</p><p>Not sure where to begin? Start from your reading's words about what your life is about, and rewrite them until they're yours.</p><p class="weave-tools" hidden><button type="button" class="wi-btn" data-weave="gather">Gather my answers</button> <button type="button" class="linkish" data-weave="start">Start from my reading's words</button></p><p class="weave-state" aria-live="polite"></p>${writeBox(WEAVE_KEY, "My journey, in my own words")}<div class="cw" hidden aria-live="polite"><p class="cw-none" hidden>Every word here is your own.</p><div class="cw-some" hidden><p>A few words here come from your chart. Your story can keep them on this page. For a version in only your own words, to share or to carry elsewhere, rephrase or remove each one. Tap a word to find it.</p><p class="cw-list"></p></div></div><p class="wi-private">Like the rest of your writing, your story is kept with your Mythograph account, and only you can read it.</p></section>`
     : "";
-  const writingConfig = JSON.stringify({ token: input.writing?.token ?? null, startWords: input.writing ? startWords : "" }).replace(/</g, "\\u003c");
+  const writingConfig = JSON.stringify({ token: input.writing?.token ?? null, startWords: input.writing ? startWords : "", chartWords: input.writing ? CHART_WORD_PATTERNS : [] }).replace(/</g, "\\u003c");
 
   const trackerConfig = JSON.stringify({
     initial: input.tracker?.initial ?? {},
@@ -347,6 +348,12 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .weave .linkish{border:0;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:.95rem!important}
 .weave .weave-state{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--muted);min-height:1.2em}
 .weave .write textarea{min-height:22em}
+.weave .cw{font-family:"DM Sans",sans-serif;font-size:.9rem;line-height:1.55;color:var(--muted);border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0}
+.weave .cw p{margin:0 0 .5em}
+.weave .cw-none{color:var(--soft)}
+.weave .cw-list{display:flex;flex-wrap:wrap;gap:8px}
+.weave .cw-word{font:inherit;font-size:.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:999px;padding:3px 12px;cursor:pointer}
+@media print{.weave .cw{display:none!important}}
 .weave .wi-private{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--soft)}
 .writing-intro{max-width:640px;margin:48px auto;padding:22px 24px;border:1px solid var(--gold);border-radius:8px}
 .writing-intro .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .6em}
@@ -571,6 +578,11 @@ btn.addEventListener("click",function(){btn.disabled=true;st.textContent="Deleti
 document.addEventListener("input",function(e){if(done&&e.target&&e.target.closest&&e.target.closest(".write"))done.hidden=true;});}
 function initWeave(){var tools=document.querySelector(".weave-tools");if(!tools)return;tools.hidden=false;var st=document.querySelector(".weave-state");var wta=document.querySelector('.write[data-w="weave"] textarea');if(!wta)return;
 function put(words,doneMsg){if(!words.trim()){st.textContent="Nothing written yet. Write under a few questions first, then come back.";return;}if(wta.value.trim()){if(!window.confirm("Your story already has words in it. Add these below what's there?"))return;wta.value=wta.value.replace(/\\s+$/,"")+"\\n\\n"+words;}else wta.value=words;wta.dispatchEvent(new Event("input"));st.textContent=doneMsg;wta.focus();}
+initChartCheck(wta);
 tools.querySelector('[data-weave="gather"]').addEventListener("click",function(){var parts=[];document.querySelectorAll(".write textarea").forEach(function(t){if(t!==wta&&t.value.trim())parts.push(t.value.trim());});put(parts.join("\\n\\n"),"Your answers are in. Now make them one story.");});
 tools.querySelector('[data-weave="start"]').addEventListener("click",function(){put(WCFG.startWords||"","Your reading's words are in. Rewrite them until they're yours.");});}
+function chartHits(text){var hits=[];(WCFG.chartWords||[]).forEach(function(p){var re;try{re=new RegExp(p.source,p.flags.indexOf("g")<0?p.flags+"g":p.flags);}catch(e){return;}var m;while((m=re.exec(text))){if(!m[0]){re.lastIndex++;continue;}hits.push([m.index,m.index+m[0].length]);}});hits.sort(function(a,b){return a[0]-b[0]||b[1]-a[1];});var out=[];hits.forEach(function(h){var l=out[out.length-1];if(l&&h[0]<l[1])l[1]=Math.max(l[1],h[1]);else out.push([h[0],h[1]]);});return out;}
+function initChartCheck(wta){var box=document.querySelector(".weave .cw");if(!box||!(WCFG.chartWords||[]).length)return;var none=box.querySelector(".cw-none"),some=box.querySelector(".cw-some"),list=box.querySelector(".cw-list"),t=null;
+function run(){var text=wta.value;if(!text.trim()){box.hidden=true;return;}box.hidden=false;var hits=chartHits(text);none.hidden=hits.length>0;some.hidden=!hits.length;list.textContent="";hits.slice(0,40).forEach(function(h){var b=document.createElement("button");b.type="button";b.className="cw-word";b.textContent=text.slice(h[0],h[1]);b.addEventListener("click",function(){wta.focus();wta.setSelectionRange(h[0],h[1]);var before=wta.value.slice(0,h[0]).split("\\n").length;var lh=parseFloat(getComputedStyle(wta).lineHeight)||24;wta.scrollTop=Math.max(0,(before-3)*lh);});list.appendChild(b);});}
+wta.addEventListener("input",function(){clearTimeout(t);t=setTimeout(run,400);});run();}
 document.addEventListener("DOMContentLoaded",initWriting);`;

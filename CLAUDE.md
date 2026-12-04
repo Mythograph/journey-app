@@ -59,6 +59,7 @@ src/
     narrative.ts                App-level orchestrator: chart → cosmic-core builder (format per READING_FORMAT) → normalize → (optional polish, classic only)
     writing.ts                  The reader's answers (purchase.writing), keyed by Life Questions section or Gene Keys sphere; first writer claims the reading
     reading/weave.ts            "Weave your story" at the end of the reading: her own story, saved as writing key `weave` (up to 60,000 characters). "Gather my answers" pulls her answers in reading order; "Start from my reading's words" pulls the "What is my life about?" paragraphs. Both add below what's there, never replace
+    chart-words.ts              The strict chart-word check (Log Book, 4 Dec 2026): regex patterns for Human Design, Gene Keys and astrology words, shared by the server (isFreeOfChartWords, the gate before anything crosses to Story Loom) and the page (a gentle note under her woven story listing each chart word; tap to find it). Everyday words (sun, cross, shadow, gift) only count in a chart sense ("my Sun", "shadow of Impatience"). Nothing is removed for her
     mythograph-account.ts       Who is signed in (free Mythograph account, shared cookie on mythograph.co) and whose writing a reading holds
     story-loom-bridge.ts        Signed closing note bridging Life Questions readings to Story Loom (app layer, not cosmic-core)
     reading/chart-snapshot.ts   ChartSnapshot (saved with each Life Questions reading) + adapters to profile/Gene Keys/activations
