@@ -48,11 +48,15 @@ src/
       narrative-ready.ts        GET ?token — polled by the reading page; returns { ready: boolean }
       save-narrative.ts         POST — internal callback (shared-secret) the bg function calls to persist text (+ chart snapshot)
       tracker.ts                GET/POST ?token — the reader's four-week tracker entries, stored on the purchase
+      writer.ts                 GET ?token — is the reader signed in with their Mythograph account, and is this reading's writing theirs
+    account/sign-in.ts          "Sign in to write": keeps the token in a 30-min cookie here, opens the account's sign-in page
+    account/back.ts             Where sign-in returns: back to /journey/<token>#writing
     test-reading.ts             Private free test path: /test-reading?key=TEST_READING_KEY (&format=classic). 404 without the key. Creates an unpaid test purchase (format forced, no narrative email)
     dev/sample-life-questions.ts  DEV ONLY (404 outside astro dev) — creates a purchase with a finished Life Questions reading for the sample chart
   lib/
     purchases.ts                Purchase type, HMAC token creation, Netlify Blobs storage (Map fallback in dev)
     narrative.ts                App-level orchestrator: chart → cosmic-core builder (format per READING_FORMAT) → normalize → (optional polish, classic only)
+    mythograph-account.ts       Who is signed in (free Mythograph account, shared cookie on mythograph.co) and whose writing a reading holds
     story-loom-bridge.ts        Signed closing note bridging Life Questions readings to Story Loom (app layer, not cosmic-core)
     reading/chart-snapshot.ts   ChartSnapshot (saved with each Life Questions reading) + adapters to profile/Gene Keys/activations
     reading/life-questions-reading.ts  Renders a Life Questions reading as a full HTML page (spreads, chapter strip, bodygraphs, GK maps, tracker, print/PDF)
@@ -211,6 +215,18 @@ Because it's deterministic + stored, readings render instantly and reproducibly.
 Edit the narrative by changing the **template strings in
 `cosmic-core/narrative.ts`**, not a prompt.
 
+## Writing and the Mythograph account (Log Book, 4 Dec 2026)
+
+The reading opens with the private link; a reader's writing under it opens
+only with their free Mythograph account (the same account as the Playground
+and Story Loom, called "your Mythograph account" here; Journey never names
+Story Loom except in one optional line at the end). The sign-in cookie is set
+on mythograph.co, so this site asks `${MYTHOGRAPH_ACCOUNT_URL}/api/playground/me`
+who it belongs to, passing only that cookie. The first account to write claims
+the reading's writing (`purchase.writerId`), which protects gifted readings.
+The token never goes to the account service. Netlify previews never get the
+cookie, so sign-in can only be checked on journey.mythograph.co.
+
 ## Pages / routes
 
 - `/` — landing: intro + two cards (free chart, $37 Journey Narrative → Paddle checkout, or the Stripe link if Paddle isn't set).
@@ -265,6 +281,7 @@ POST with `&confirm=send` sends). Tests: `npm test`.
 - `MAKE_WEBHOOK_URL`, `MAKE_NARRATIVE_WEBHOOK_URL` — optional copies to Make.com (Kit tags and the like); they no longer send email.
 - `INTERNAL_CALLBACK_SECRET` — guards `/api/save-narrative`
 - `TOKEN_SECRET` — HMAC salt for purchase tokens
+- `MYTHOGRAPH_ACCOUNT_URL` — optional; where the Mythograph account lives (default https://app.mythograph.co)
 - `SITE_URL` = https://journey.mythograph.co
 - `JOURNEY_COPY_SHEET_ID` — Google Sheet ID for chart copy sync (prebuild)
 - Netlify Blobs credentials are auto-injected in deployed environments.

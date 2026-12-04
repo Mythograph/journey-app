@@ -25,6 +25,12 @@ export interface Purchase {
   linkEmailedAt?: string;
   /** When the site emailed her that the reading is written. */
   readyEmailedAt?: string;
+  /**
+   * The Mythograph account whose writing this reading holds (Log Book, 4 Dec 2026).
+   * Set by the first signed-in person to write; only they can read or change it.
+   */
+  writerId?: string;
+  writerClaimedAt?: string;
 }
 
 // ── Token creation ─────────────────────────────────────────────────────────────
