@@ -29,6 +29,13 @@ export function longitudeToGateLine(lon: number): { gate: number; line: number }
   return { gate: GATE_SEQUENCE[gateIndex], line: lineIndex + 1 };
 }
 
+/** The middle of a gate and line on the wheel, in degrees: the inverse of longitudeToGateLine. */
+export function gateLineMidLongitude(gate: number, line: number): number {
+  const gateIndex = GATE_SEQUENCE.indexOf(gate);
+  const norm = gateIndex * GATE_SIZE + (line - 0.5) * LINE_SIZE;
+  return (((norm - WHEEL_OFFSET) % 360) + 360) % 360;
+}
+
 // ── Planetary activations ─────────────────────────────────────────────────────
 
 // The 13 bodies Human Design derives its mechanics from. Personality + Design

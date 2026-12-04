@@ -58,3 +58,30 @@ test("each Gene Keys sphere's writing has its own key", () => {
   assert.ok(isWritingKey("sphere:pearl.vocation"));
   assert.equal(isWritingKey("sphere:venus.nope"), false);
 });
+
+test("sign questions: 12 per planet, keys accepted, no sign or chart words in a question", async () => {
+  const { SIGN_QUESTIONS, SIGN_NAMES, signWritingKey, signIndex } = await import("../src/lib/cosmic-core/index.js");
+  const { isWritingKey } = await import("../src/lib/writing.js");
+  for (const planet of ["venus", "mars"] as const) {
+    assert.equal(SIGN_QUESTIONS[planet].length, 12);
+    assert.ok(isWritingKey(signWritingKey(planet)));
+    for (const q of SIGN_QUESTIONS[planet]) {
+      for (const w of [...SIGN_NAMES, "Venus", "Mars", "sign", "chart", "planet", "—"]) assert.ok(!q.includes(w), `${planet}: "${w}" in ${q}`);
+    }
+  }
+  assert.equal(signIndex(0), 0);
+  assert.equal(signIndex(359.9), 11);
+  assert.equal(signIndex(-1), 11);
+  assert.ok(!isWritingKey("sign:pluto"));
+});
+
+test("gate and line midpoint lands back on the same gate and line, and in the right sign", async () => {
+  const { gateLineMidLongitude, longitudeToGateLine } = await import("../src/lib/chart-engine/derivation.js");
+  for (const gate of [1, 13, 41, 60]) for (let line = 1; line <= 6; line++) {
+    const back = longitudeToGateLine(gateLineMidLongitude(gate, line));
+    assert.deepEqual(back, { gate, line });
+  }
+  // Gate 41 line 1 starts at 2° Aquarius, so its middle is in Aquarius (index 10).
+  const { signIndex } = await import("../src/lib/cosmic-core/index.js");
+  assert.equal(signIndex(gateLineMidLongitude(41, 1)), 10);
+});

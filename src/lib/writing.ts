@@ -2,15 +2,17 @@
 // (Log Book, 4 Dec 2026). Kept on the purchase, opened only by the Mythograph
 // account that first wrote there (see mythograph-account.ts).
 
-import { LIFE_QUESTIONS_SECTIONS, SPHERE_QUESTIONS, sphereWritingKey } from "./cosmic-core/index.js";
+import { LIFE_QUESTIONS_SECTIONS, SIGN_QUESTIONS, SPHERE_QUESTIONS, signWritingKey, sphereWritingKey, type SignPlanet } from "./cosmic-core/index.js";
 import type { Purchase } from "./purchases.js";
 import { writerState } from "./mythograph-account.js";
 
 export const MAX_ANSWER = 20000;
 
-const KEYS = new Set([...LIFE_QUESTIONS_SECTIONS.map((s) => s.key), ...Object.keys(SPHERE_QUESTIONS).map(sphereWritingKey)]);
+const KEYS = new Set([...LIFE_QUESTIONS_SECTIONS.map((s) => s.key), ...Object.keys(SPHERE_QUESTIONS).map(sphereWritingKey),
+  ...(Object.keys(SIGN_QUESTIONS) as SignPlanet[]).map(signWritingKey),
+]);
 
-/** Only a chapter heading of the reading, or a Gene Keys sphere, can hold writing. */
+/** Only a chapter heading of the reading, a Gene Keys sphere or a sign question can hold writing. */
 export function isWritingKey(key: unknown): key is string {
   return typeof key === "string" && KEYS.has(key);
 }

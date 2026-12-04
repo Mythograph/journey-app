@@ -12,6 +12,8 @@ import {
   CHANNEL_SPECS,
 } from "../src/lib/cosmic-core/index.js";
 import { renderLifeQuestionsDocument } from "../src/lib/reading/life-questions-reading.js";
+import { gateLineMidLongitude } from "../src/lib/chart-engine/derivation.js";
+import { signIndex } from "../src/lib/cosmic-core/index.js";
 import { STORY_LOOM_NOTE } from "../src/lib/story-loom-bridge.js";
 import type { CenterName } from "../src/lib/chart-engine/types.js";
 import { activations, profile, geneKeys } from "./fixtures/sample-manifestor-41.js";
@@ -45,11 +47,17 @@ const designGates = new Set(real.filter(a => a.side === "unconscious").map(a => 
 const all = new Set([...personalityGates, ...designGates]);
 const chans = CHANNEL_SPECS.filter(c => c.gates.every(g => all.has(g)));
 
+const signOf = (planet: string) => {
+  const a = activations.find(x => x.planet === planet && x.side === "conscious");
+  return a ? signIndex(gateLineMidLongitude(a.gate, a.line ?? 1)) : undefined;
+};
+
 const page = renderLifeQuestionsDocument({
   text,
   profile,
   geneKeys,
   activations,
+  signs: { venus: signOf("Venus"), mars: signOf("Mars") },
   bodygraph: {
     definedCenters: new Set<CenterName>(chans.flatMap(c => c.centers) as CenterName[]),
     definedChannels: chans.map(c => c.gates),

@@ -23,6 +23,12 @@ import {
   SPHERE_EXAMPLES,
   sphereKeyQuestion,
   sphereWritingKey,
+  SIGN_QUESTIONS,
+  SIGN_CHAPTERS,
+  SIGN_NAMES,
+  SIGN_PLANET_NAMES,
+  signWritingKey,
+  type SignPlanet,
   experimentPractices,
   toSecondPerson,
   type Activation,
@@ -44,6 +50,8 @@ export interface LifeQuestionsDocumentInput {
     personalityGates: Set<number>;
     designGates: Set<number>;
   };
+  /** Sign (0 = Aries) of conscious Venus and Mars, for their writing questions. */
+  signs?: Partial<Record<SignPlanet, number>>;
   /** Name on the cover. */
   name?: string;
   /** Small line under the name, e.g. "4/1 Emotional Manifestor". */
@@ -200,7 +208,12 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
       return `<p class="${j === 0 && hasChart ? "mirror" : "say"}">${esc(v)}</p>`;
     }).join("");
     const write = ch.prompt ? writeBox(ch.key, ch.title) : "";
-    const prompt = ch.prompt ? `<aside class="prompt"><p class="label">To write with</p><p>${esc(ch.prompt)}</p>${write}</aside>` : "";
+    const signPlanet = (Object.keys(SIGN_CHAPTERS) as SignPlanet[]).find(k => SIGN_CHAPTERS[k] === ch.key);
+    const sign = signPlanet ? input.signs?.[signPlanet] : undefined;
+    const signQ = signPlanet && sign != null ? SIGN_QUESTIONS[signPlanet][sign] : "";
+    const more = signQ ? `<div class="more-q"><p class="label">And one more</p><p>${esc(signQ)}</p>${writeBox(signWritingKey(signPlanet!), ch.title)}</div>` : "";
+    const prompt = ch.prompt || more ? `<aside class="prompt">${ch.prompt ? `<p class="label">To write with</p><p>${esc(ch.prompt)}</p>${write}` : ""}${more}</aside>` : "";
+    const signNote = signQ ? `<p class="sign-note">Your ${SIGN_PLANET_NAMES[signPlanet!]} is in ${SIGN_NAMES[sign!]}. The question under "And one more" comes from there.</p>` : "";
     let chart = "";
     if (hasChart) {
       const merged = new Map<string, Set<string>>();
@@ -215,7 +228,7 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
         return `<span class="chip ${cls}"><i></i>Gate ${gate} · ${esc(planet)}</span>`;
       }).join("");
       const graph = f ? `<figure class="graph">${bodygraph(f)}${chips ? `<figcaption>${chips}</figcaption>` : ""}</figure>` : "";
-      const inner = SEQ_KEYS[ch.key] ? sequenceMap(SEQ_KEYS[ch.key]) : `${graph}${ch.detail.map(d => `<p>${esc(d)}</p>`).join("")}`;
+      const inner = SEQ_KEYS[ch.key] ? sequenceMap(SEQ_KEYS[ch.key]) : `${graph}${ch.detail.map(d => `<p>${esc(d)}</p>`).join("")}${signNote}`;
       chart = `<details class="chart"><summary>What your chart shows</summary>${inner}</details>`;
     }
     let extra = ch.key === "WHAT IS MY EXPERIMENT" ? tracker() : "";
@@ -302,6 +315,9 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .solo .voice{max-width:720px;margin:0 auto}
 .solo .say{font-size:1.15rem}
 .prompt{background:var(--panel);border-radius:6px;padding:18px 20px;margin-top:1.6em}
+.more-q{margin-top:1.4em;padding-top:1.1em;border-top:1px solid rgba(26,20,16,.12)}
+.prompt>.more-q:first-child{margin-top:0;padding-top:0;border-top:0}
+.sign-note{font-style:italic}
 .prompt .label,.chart>summary,.chart .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .5em}
 .prompt p{margin:0;font-style:italic;font-size:1.05rem;line-height:1.55}
 .write{margin-top:14px}
@@ -512,7 +528,7 @@ function printReading(){fillWritingForPrint();var opened=[];document.querySelect
 var WCFG={};try{WCFG=JSON.parse(document.getElementById("writing-config").textContent||"{}")}catch(e){}
 function fillWritingForPrint(){document.querySelectorAll(".write").forEach(function(w){var t=w.querySelector("textarea"),p=w.querySelector(".w-print");if(!t||!p)return;p.textContent="";if(t.value.trim()){t.value.split(/\\n\\s*\\n/).forEach(function(par){var el=document.createElement("p");el.textContent=par;p.appendChild(el);});}});}
 window.addEventListener("beforeprint",fillWritingForPrint);
-function markWritten(box,has){var ch=box.closest(".chapter");if(!ch)return;var a=document.querySelector('.toc a[data-ch="'+ch.id+'"]');if(!a)return;a.classList.toggle("w-done",!!has);var t=a.getAttribute("title")||"";t=t.replace(/ · written in$/,"");a.setAttribute("title",has?t+" · written in":t);if(has)a.setAttribute("aria-label",t+", written in");else a.removeAttribute("aria-label");}
+function markWritten(box,has){var ch=box.closest(".chapter");if(!ch)return;if(!has)ch.querySelectorAll(".write textarea").forEach(function(t){if(t.value.trim())has=true;});var a=document.querySelector('.toc a[data-ch="'+ch.id+'"]');if(!a)return;a.classList.toggle("w-done",!!has);var t=a.getAttribute("title")||"";t=t.replace(/ · written in$/,"");a.setAttribute("title",has?t+" · written in":t);if(has)a.setAttribute("aria-label",t+", written in");else a.removeAttribute("aria-label");}
 function showAll(sel){document.querySelectorAll(sel).forEach(function(el){el.hidden=false;});}
 function initWriting(){if(!WCFG.token)return;var tok=WCFG.token;
 fetch("/api/writer?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.json();}).then(function(w){

@@ -64,6 +64,9 @@ export interface Chart {
   definedChannels: [number, number][];
   definedCenters: Set<CenterName>;
 
+  /** Conscious (Personality) ecliptic longitudes, for sign questions. Older charts may lack it. */
+  personalityLongitudes?: Record<string, number>;
+
   // Bodygraph SVG
   bodygraphSvg: string;
 

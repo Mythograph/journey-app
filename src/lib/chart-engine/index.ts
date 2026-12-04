@@ -86,6 +86,7 @@ export async function generateChart(birth: BirthData): Promise<Chart> {
     definedGates: allGates,
     definedChannels,
     definedCenters,
+    personalityLongitudes: Object.fromEntries(Object.entries(personalityLons).map(([k, v]) => [k, Math.round((v as number) * 1000) / 1000])),
     bodygraphSvg,
     debug: {
       geocodedLocation: geo.displayName,
