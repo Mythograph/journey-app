@@ -103,7 +103,7 @@ interface Chapter {
 // Wording changed after readings were stored; older readings show the new words.
 const OLDER_WORDING: [string, string][] = [
   [" One honest sentence for each.", ""], // no length cues on writing (4 Dec 2026)
-  ["It's information about where I skipped informing.", "It's information. Sometimes it points to where I skipped informing, and over time I'll see what else it's telling me."], // anger isn't always about informing (4 Dec 2026)
+  ["It's information about where I skipped informing.", "Usually it's telling me I feel held back, or pulled into something that isn't my urge, or worn out from keeping everyone else comfortable."], // a Manifestor's anger is about restriction, obligation, or keeping others comfortable, not skipped informing (Cléa, 4 Dec 2026)
 ];
 
 function parseChapters(text: string): Chapter[] {
