@@ -100,6 +100,12 @@ interface Chapter {
   whatIs: string; voice: string[]; prompt: string; detail: string[]; note: string;
 }
 
+// Wording changed after readings were stored; older readings show the new words.
+const OLDER_WORDING: [string, string][] = [
+  [" One honest sentence for each.", ""], // no length cues on writing (4 Dec 2026)
+  ["It's information about where I skipped informing.", "It's information. Sometimes it points to where I skipped informing, and over time I'll see what else it's telling me."], // anger isn't always about informing (4 Dec 2026)
+];
+
 function parseChapters(text: string): Chapter[] {
   const chapters: Chapter[] = [];
   for (const b of text.split(/\n\n+/)) {
@@ -115,14 +121,15 @@ function parseChapters(text: string): Chapter[] {
     if (line.startsWith(NOTE_MARKER)) { ch.note = line.slice(NOTE_MARKER.length); continue; }
     if (line.startsWith(WHATIS_MARKER)) { ch.whatIs = line.slice(WHATIS_MARKER.length).replace(/\n/g, " "); continue; }
     if (line.startsWith(DETAIL_MARKER)) ch.detail.push(line.slice(DETAIL_MARKER.length).replace(/\n/g, " "));
-    else if (line.startsWith(REFLECTION_MARKER)) ch.prompt = line.slice(REFLECTION_MARKER.length).replace(" One honest sentence for each.", ""); // readings made before 4 Dec 2026 still hold it (no length cues on writing)
+    else if (line.startsWith(REFLECTION_MARKER)) ch.prompt = line.slice(REFLECTION_MARKER.length);
     else ch.voice.push(line.replace(/\n/g, " "));
   }
   return chapters;
 }
 
 export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): string {
-  const { text, profile, geneKeys, activations } = input;
+  const { profile, geneKeys, activations } = input;
+  const text = OLDER_WORDING.reduce((t, [from, to]) => t.replace(from, to), input.text);
   const chapters = parseChapters(text);
 
   const bodygraph = (focus?: { gates: number[]; centers: string[] }) => renderBodygraph({

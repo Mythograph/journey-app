@@ -1354,7 +1354,7 @@ const AUTHORITY_PRACTICE: Record<Authority, string> = {
 };
 
 const NOT_SELF_PRACTICE: Record<HdTypeName, string> = {
-  "Manifestor": "Track my anger. When it flares, I jot down what happened just before. It's information about where I skipped informing.",
+  "Manifestor": "Track my anger. When it flares, I jot down what happened just before. It's information. Sometimes it points to where I skipped informing, and over time I'll see what else it's telling me.",
   "Generator": "Track my frustration. When it shows up, I note what I said yes to without my gut.",
   "Manifesting Generator": "Track frustration and anger. Each time, I note whether I skipped responding or skipped informing.",
   "Projector": "Track my bitterness. When it shows up, I note where I gave without being invited.",

@@ -143,7 +143,8 @@ test("no writing prompt tells her how much to write, in new or older readings", 
   const { renderLifeQuestionsDocument } = await import("../src/lib/reading/life-questions-reading.js");
   const { activations, profile, geneKeys } = await import("../scripts/fixtures/sample-manifestor-41.js");
   const text = normalizeGrammar(buildLifeQuestionsNarrative({ profile, geneKeys, activations }));
-  const older = text.replace("someone else's pattern?", "someone else's pattern? One honest sentence for each.");
+  const older = text.replace("someone else's pattern?", "someone else's pattern? One honest sentence for each.")
+    .replace("It's information. Sometimes it points to where I skipped informing, and over time I'll see what else it's telling me.", "It's information about where I skipped informing.");
   assert.notEqual(older, text);
   for (const t of [text, older]) {
     const html = renderLifeQuestionsDocument({
@@ -151,6 +152,8 @@ test("no writing prompt tells her how much to write, in new or older readings", 
       bodygraph: { definedCenters: new Set(), definedChannels: [], personalityGates: new Set(), designGates: new Set() },
     });
     assert.ok(!html.includes("One honest sentence for each"));
+    assert.ok(!html.includes("information about where I skipped informing"));
+    assert.ok(html.includes("Sometimes it points to where I skipped informing"));
     assert.ok(!/Step \d of 5 · \d+ minutes/.test(html));
   }
 });
