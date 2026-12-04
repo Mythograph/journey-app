@@ -7,7 +7,7 @@
 // gate with its own lines.
 
 export const SPHERE_QUESTIONS: Record<string, string> = {
-  "activation.lifesWork": "What work keeps calling me back, whether or not anyone asks for it?",
+  "activation.lifesWork": "What work keeps calling me back, through every chapter of my working life?",
   "activation.evolution": "What challenge keeps finding me, however I rearrange my life? What has it been teaching me?",
   "activation.radiance": "When do I feel most alive in my body? What quietly drains that, day to day?",
   "activation.purpose": "When the roles fall away, what's left that feels most like me?",
