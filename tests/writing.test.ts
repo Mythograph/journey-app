@@ -1,0 +1,43 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { saveAnswer, isWritingKey, writingTexts, MAX_ANSWER } from "../src/lib/writing.ts";
+
+// The reader's own writing under each question (Log Book, 4 Dec 2026).
+
+const now = new Date("2026-12-04T12:00:00Z");
+
+test("the first account to write claims the reading's writing", () => {
+  const r = saveAnswer({}, "u_1", "WHAT DID I START OUT CARRYING", "My grandmother's kitchen.", now);
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  assert.equal(r.updates.writerId, "u_1");
+  assert.equal(r.updates.writerClaimedAt, now.toISOString());
+  assert.deepEqual(writingTexts({ writing: r.updates.writing }), { "WHAT DID I START OUT CARRYING": "My grandmother's kitchen." });
+});
+
+test("the writer keeps writing; the claim isn't stamped again", () => {
+  const r = saveAnswer({ writerId: "u_1", writing: { "HOW DO I MOVE": { text: "Slowly", at: "x" } } }, "u_1", "WHAT KEEPS ME GOING", "Mornings.", now);
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  assert.equal(r.updates.writerId, undefined);
+  assert.deepEqual(Object.keys(r.updates.writing ?? {}).sort(), ["HOW DO I MOVE", "WHAT KEEPS ME GOING"]);
+});
+
+test("anyone else with the link is refused", () => {
+  const r = saveAnswer({ writerId: "u_1" }, "u_2", "HOW DO I MOVE", "Hi", now);
+  assert.deepEqual(r, { ok: false, status: 403, error: "This writing belongs to another account" });
+});
+
+test("empty text clears an answer", () => {
+  const r = saveAnswer({ writerId: "u_1", writing: { "HOW DO I MOVE": { text: "Slowly", at: "x" } } }, "u_1", "HOW DO I MOVE", "   ", now);
+  assert.ok(r.ok && !("HOW DO I MOVE" in (r.updates.writing ?? {})));
+});
+
+test("only the reading's own questions, and nothing huge", () => {
+  assert.ok(isWritingKey("WHAT SENTENCE WILL I CARRY"));
+  assert.ok(!isWritingKey("tracker"));
+  assert.ok(!isWritingKey("__proto__"));
+  assert.equal(saveAnswer({}, "u_1", "nope", "x", now).ok, false);
+  assert.equal(saveAnswer({}, "u_1", "HOW DO I MOVE", "x".repeat(MAX_ANSWER + 1), now).ok, false);
+  assert.equal(saveAnswer({}, "u_1", "HOW DO I MOVE", 42, now).ok, false);
+});

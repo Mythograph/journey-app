@@ -75,6 +75,7 @@ if (hasNarrative && isLifeQuestionsText(purchase.narrative)) {
       subtitle: `${lqChart.profile} ${authority}${lqChart.type}`,
       closingNote: STORY_LOOM_NOTE,
       tracker: { initial: purchase.tracker ?? {}, saveUrl: "/api/tracker", token: purchase.token },
+      writing: { token: purchase.token },
       renameForm: purchase.birthData,
     });
     return new Response(html, {

@@ -52,6 +52,11 @@ export interface LifeQuestionsDocumentInput {
     saveUrl?: string;
     token?: string;
   };
+  /**
+   * The reader's own writing under each question (live page only; Log Book,
+   * 4 Dec 2026). Opens with their free Mythograph account, never the link alone.
+   */
+  writing?: { token: string };
   /** Birth data for the "Not the right name?" form (live page only). */
   renameForm?: { date: string; time: string; city: string };
   title?: string;
@@ -180,7 +185,10 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
       if (label) return `<p class="glance"><span>${esc(label[1])}</span>${esc(label[2])}</p>`;
       return `<p class="${j === 0 && hasChart ? "mirror" : "say"}">${esc(v)}</p>`;
     }).join("");
-    const prompt = ch.prompt ? `<aside class="prompt"><p class="label">To write with</p><p>${esc(ch.prompt)}</p></aside>` : "";
+    const write = input.writing && ch.prompt
+      ? `<div class="write" data-w="${esc(ch.key)}"><p class="w-signin" hidden><a href="/account/sign-in?token=${encodeURIComponent(input.writing.token)}">Sign in to write here</a></p><div class="w-box" hidden><textarea rows="5" aria-label="My answer: ${esc(ch.title)}" placeholder="Write here, as much or as little as comes."></textarea><p class="w-state" aria-live="polite"></p></div><div class="w-print"></div></div>`
+      : "";
+    const prompt = ch.prompt ? `<aside class="prompt"><p class="label">To write with</p><p>${esc(ch.prompt)}</p>${write}</aside>` : "";
     let chart = "";
     if (hasChart) {
       const merged = new Map<string, Set<string>>();
@@ -223,6 +231,12 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
     ? `<details class="rename"><summary>Not the right name?</summary><form method="POST"><input type="hidden" name="date" value="${esc(input.renameForm.date)}"><input type="hidden" name="time" value="${esc(input.renameForm.time)}"><input type="hidden" name="city" value="${esc(input.renameForm.city)}"><input name="name" type="text" required placeholder="Correct name" value="${esc(input.name ?? "")}"><button type="submit">Save</button></form></details>`
     : "";
 
+  const signIn = input.writing ? `/account/sign-in?token=${encodeURIComponent(input.writing.token)}` : "";
+  const writingIntro = input.writing
+    ? `<section class="writing-intro" id="writing"><p class="label">Your writing</p><p>Each question in this reading has room for your own words. Write as much or as little as comes. Over time, what you write here becomes your own story of this journey, in your voice.</p><p class="wi-private">Your writing is private to you. It's kept with your free Mythograph account, so it opens on any device where you sign in, and no one else who has this link can read it.</p><p class="wi-out" hidden><a class="wi-btn" href="${signIn}">Sign in to write</a> <a class="linkish" href="${signIn}&amp;new=1">Make a free account</a></p><p class="wi-in" hidden></p><p class="wi-other" hidden>The writing for this reading is kept with a different Mythograph account. If it's yours, sign in with that one.</p></section>`
+    : "";
+  const writingConfig = JSON.stringify({ token: input.writing?.token ?? null }).replace(/</g, "\\u003c");
+
   const trackerConfig = JSON.stringify({
     initial: input.tracker?.initial ?? {},
     saveUrl: input.tracker?.saveUrl ?? null,
@@ -241,9 +255,11 @@ ${READING_CSS}
 ${toc}
 <section class="cover"><p>Mythograph</p><h1>My Journey Narrative</h1>${input.name ? `<p class="who">${esc(input.name)}</p>` : ""}${input.subtitle ? `<p>${esc(input.subtitle)}</p>` : ""}${rename}</section>
 ${primer}
+${writingIntro}
 ${html}
 </div>
 <script type="application/json" id="tracker-config">${trackerConfig}</script>
+<script type="application/json" id="writing-config">${writingConfig}</script>
 <script>
 ${READING_SCRIPT}
 </script>
@@ -276,6 +292,19 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .prompt{background:var(--panel);border-radius:6px;padding:18px 20px;margin-top:1.6em}
 .prompt .label,.chart summary,.chart .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .5em}
 .prompt p{margin:0;font-style:italic;font-size:1.05rem;line-height:1.55}
+.write{margin-top:14px}
+.write textarea{width:100%;font:inherit;font-style:normal;font-size:1rem;line-height:1.6;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;resize:vertical;min-height:8em}
+.write textarea:focus{outline:none;border-color:var(--terra)}
+.write .w-state{font-family:"DM Sans",sans-serif;font-style:normal;font-size:.8rem;color:var(--soft);margin:.4em 0 0;min-height:1.2em}
+.write .w-signin{font-family:"DM Sans",sans-serif;font-style:normal;font-size:.9rem;margin:0}
+.write .w-signin a,.writing-intro a{color:var(--indigo)}
+.w-print{display:none}
+.writing-intro{max-width:640px;margin:48px auto;padding:22px 24px;border:1px solid var(--gold);border-radius:8px}
+.writing-intro .label{font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);margin:0 0 .6em}
+.writing-intro p{line-height:1.6;margin:0 0 .8em}
+.writing-intro .wi-private{color:var(--muted);font-size:.95rem}
+.writing-intro .wi-btn{display:inline-block;background:var(--terra);color:#fff!important;text-decoration:none;border-radius:6px;padding:8px 16px;margin-right:12px;font-family:"DM Sans",sans-serif}
+@media print{.write .w-signin,.write .w-box,.writing-intro{display:none!important}.w-print{display:block}.w-print p{font-style:normal;margin:.6em 0 0}}
 .chart{font-family:"DM Sans",sans-serif;font-size:15.5px;line-height:1.65;color:var(--muted)}
 .chart summary{cursor:pointer;list-style:none;padding:10px 0;border-top:1px dashed var(--gold)}
 .chart summary::-webkit-details-marker{display:none}
@@ -453,5 +482,23 @@ function initTracker(){var server=CFG.initial||{};var st=Object.keys(server).len
 document.addEventListener("DOMContentLoaded",initTracker);
 document.addEventListener("DOMContentLoaded",function(){try{var links={};document.querySelectorAll(".toc a[data-ch]").forEach(function(a){links[a.dataset.ch]=a;});var current=null;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=links[e.target.id];if(a&&a!==current){if(current)current.classList.remove("on");a.classList.add("on");current=a;var tr=a.closest(".toc-track");if(tr){var l=a.offsetLeft-tr.clientWidth/2+a.clientWidth/2;tr.scrollTo({left:l,behavior:"smooth"});}}}});},{rootMargin:"-40% 0px -55% 0px"});document.querySelectorAll("article.chapter[id]").forEach(function(el){io.observe(el);});}catch(e){}});
 function printTracker(){var h=document.documentElement;var src=document.getElementById("tracker");if(!src)return;var root=document.createElement("div");root.id="print-root";var copy=src.cloneNode(true);var a=src.querySelectorAll("[data-k]"),b=copy.querySelectorAll("[data-k]");a.forEach(function(el,i){if(el.type==="checkbox")b[i].checked=el.checked;else b[i].value=el.value;});copy.removeAttribute("id");root.appendChild(copy);document.body.appendChild(root);h.classList.add("print-tracker");var done=function(){h.classList.remove("print-tracker");root.remove();window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();}
-function printReading(){var opened=[];document.querySelectorAll("details").forEach(function(d){if(!d.open&&!d.classList.contains("rename")){d.open=true;opened.push(d);}});var done=function(){opened.forEach(function(d){d.open=false;});window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();}
-(function(){try{var wide=window.matchMedia("(min-width:960px)");var set=function(){document.querySelectorAll("details.chart").forEach(function(d){if(wide.matches)d.open=true;});};set();wide.addEventListener("change",set);}catch(e){}})();`;
+function printReading(){fillWritingForPrint();var opened=[];document.querySelectorAll("details").forEach(function(d){if(!d.open&&!d.classList.contains("rename")){d.open=true;opened.push(d);}});var done=function(){opened.forEach(function(d){d.open=false;});window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();}
+(function(){try{var wide=window.matchMedia("(min-width:960px)");var set=function(){document.querySelectorAll("details.chart").forEach(function(d){if(wide.matches)d.open=true;});};set();wide.addEventListener("change",set);}catch(e){}})();
+var WCFG={};try{WCFG=JSON.parse(document.getElementById("writing-config").textContent||"{}")}catch(e){}
+function fillWritingForPrint(){document.querySelectorAll(".write").forEach(function(w){var t=w.querySelector("textarea"),p=w.querySelector(".w-print");if(!t||!p)return;p.textContent="";if(t.value.trim()){t.value.split(/\\n\\s*\\n/).forEach(function(par){var el=document.createElement("p");el.textContent=par;p.appendChild(el);});}});}
+window.addEventListener("beforeprint",fillWritingForPrint);
+function showAll(sel){document.querySelectorAll(sel).forEach(function(el){el.hidden=false;});}
+function initWriting(){if(!WCFG.token)return;var tok=WCFG.token;
+fetch("/api/writer?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.json();}).then(function(w){
+if(!w.signedIn){showAll(".wi-out");showAll(".w-signin");return;}
+if(w.state==="someone-else"){showAll(".wi-other");return;}
+var who=document.querySelector(".wi-in");if(who){who.textContent=w.firstName?"Writing as "+w.firstName+".":"You're signed in.";who.hidden=false;}
+return fetch("/api/writing?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.ok?r.json():{writing:{}};}).then(function(d){
+var saved=(d&&d.writing)||{};
+document.querySelectorAll(".write").forEach(function(box){var key=box.dataset.w,ta=box.querySelector("textarea"),st=box.querySelector(".w-state"),timer=null,last=saved[key]||"";
+ta.value=last;box.querySelector(".w-box").hidden=false;
+function save(){var text=ta.value;if(text===last)return;st.textContent="Saving…";fetch("/api/writing",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,key:key,text:text})}).then(function(r){if(r.ok){last=text;st.textContent="Saved";}else if(r.status===401){st.textContent="You've been signed out. Your words are still here; sign in again to keep them.";}else{st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);}}).catch(function(){st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);});}
+ta.addEventListener("input",function(){st.textContent="";clearTimeout(timer);timer=setTimeout(save,1000);});
+ta.addEventListener("blur",function(){clearTimeout(timer);save();});});});
+}).catch(function(){});}
+document.addEventListener("DOMContentLoaded",initWriting);`;

@@ -31,6 +31,8 @@ export interface Purchase {
    */
   writerId?: string;
   writerClaimedAt?: string;
+  /** What the reader wrote under each question, keyed by the chapter's heading. Only the writer can read it. */
+  writing?: Record<string, { text: string; at: string }>;
 }
 
 // ── Token creation ─────────────────────────────────────────────────────────────
