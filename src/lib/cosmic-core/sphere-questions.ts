@@ -7,7 +7,7 @@
 // gate with its own lines.
 
 export const SPHERE_QUESTIONS: Record<string, string> = {
-  "activation.lifesWork": "What work keeps calling me back, through every chapter of my working life?",
+  "activation.lifesWork": "What work keeps calling me back, through every chapter of my life?",
   "activation.evolution": "What challenge keeps finding me, however I rearrange my life? What has it been teaching me?",
   "activation.radiance": "When do I feel most alive in my body? What quietly drains that, day to day?",
   "activation.purpose": "When the roles fall away, what's left that feels most like me?",
@@ -21,6 +21,11 @@ export const SPHERE_QUESTIONS: Record<string, string> = {
   "pearl.brand": "What do people come to me for before I've told them what I do?",
   "pearl.culture": "Where does my work flourish: with which people, in which rooms? Where does it shrink?",
   "pearl.pearl": "What could I give freely that would keep coming back to me, and to others?",
+};
+
+/** A small example under a question, so a reader sees how subtle an answer can be. */
+export const SPHERE_EXAMPLES: Record<string, string> = {
+  "activation.lifesWork": "For instance: I work as an accountant, though I dreamed of acting as a kid, and the part of my week I still look forward to is presenting to my team.",
 };
 
 /** A second question shaped by the sphere's Gene Key, from its shadow and gift. */

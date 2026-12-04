@@ -20,6 +20,7 @@ import {
   buildPrimerCards,
   villageViews,
   SPHERE_QUESTIONS,
+  SPHERE_EXAMPLES,
   sphereKeyQuestion,
   sphereWritingKey,
   experimentPractices,
@@ -133,7 +134,8 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
     const q = SPHERE_QUESTIONS[sp.id];
     if (!q || !input.writing) return "";
     const qs = [q, ...(sp.repeat ? [] : [sphereKeyQuestion(sp.shadow, sp.gift)])];
-    return `<details class="sp-write"><summary>Write about this</summary>${qs.map(x => `<p class="sp-q">${esc(x)}</p>`).join("")}${writeBox(sphereWritingKey(sp.id), sp.label)}</details>`;
+    const ex = SPHERE_EXAMPLES[sp.id];
+    return `<details class="sp-write"><summary>Write about this</summary><p class="sp-q">${esc(qs[0])}</p>${ex ? `<p class="sp-ex">${esc(ex)}</p>` : ""}${qs.slice(1).map(x => `<p class="sp-q">${esc(x)}</p>`).join("")}${writeBox(sphereWritingKey(sp.id), sp.label)}</details>`;
   };
   const sequenceMap = (key: string): string => {
     const v = views.find(x => x.key === key);
@@ -341,6 +343,7 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
 .sp-write{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 .sp-write summary{cursor:pointer;font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--indigo)}
 .sp-write .sp-q{font-style:italic;margin:.6em 0 0}
+.sp-write .sp-ex{font-family:"DM Sans",sans-serif;font-size:.85rem;color:var(--muted);margin:.3em 0 0}
 .sp-write .write{margin-top:.6em}
 .sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sp-label{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;color:var(--ink)}
