@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { saveAnswer, isWritingKey, writingTexts, MAX_ANSWER } from "../src/lib/writing.ts";
+import { saveAnswer, deleteWriting, isWritingKey, writingTexts, MAX_ANSWER } from "../src/lib/writing.ts";
 
 // The reader's own writing under each question (Log Book, 4 Dec 2026).
 
@@ -40,4 +40,15 @@ test("only the reading's own questions, and nothing huge", () => {
   assert.equal(saveAnswer({}, "u_1", "nope", "x", now).ok, false);
   assert.equal(saveAnswer({}, "u_1", "HOW DO I MOVE", "x".repeat(MAX_ANSWER + 1), now).ok, false);
   assert.equal(saveAnswer({}, "u_1", "HOW DO I MOVE", 42, now).ok, false);
+});
+
+test("the writer can delete all her writing, and her account is let go from the reading", () => {
+  const r = deleteWriting({ writerId: "u_1" }, "u_1");
+  assert.ok(r.ok);
+  if (!r.ok) return;
+  assert.deepEqual(JSON.parse(JSON.stringify({ writerId: "u_1", writing: { A: { text: "x", at: "y" } }, writerClaimedAt: "z", narrative: "kept", ...r.updates })), { narrative: "kept" });
+});
+
+test("no one else can delete her writing", () => {
+  assert.equal(deleteWriting({ writerId: "u_1" }, "u_2").ok, false);
 });

@@ -45,3 +45,18 @@ export function saveAnswer(purchase: Pick<Purchase, "writing" | "writerId">, use
   }
   return { ok: true, updates };
 }
+
+export type DeleteOutcome =
+  | { ok: true; updates: Pick<Purchase, "writing" | "writerId" | "writerClaimedAt"> }
+  | { ok: false; status: 403; error: string };
+
+/**
+ * "Delete my writing": everything the reader wrote under this reading goes,
+ * and so does the link between her account and the reading, so nothing of
+ * her account stays on it. The reading itself is untouched. Only the account
+ * that holds the writing can delete it.
+ */
+export function deleteWriting(purchase: Pick<Purchase, "writerId">, userId: string): DeleteOutcome {
+  if (writerState(purchase, userId) === "someone-else") return { ok: false, status: 403, error: "This writing belongs to another account" };
+  return { ok: true, updates: { writing: undefined, writerId: undefined, writerClaimedAt: undefined } };
+}

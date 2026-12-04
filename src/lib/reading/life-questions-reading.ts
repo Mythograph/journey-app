@@ -233,7 +233,7 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
 
   const signIn = input.writing ? `/account/sign-in?token=${encodeURIComponent(input.writing.token)}` : "";
   const writingIntro = input.writing
-    ? `<section class="writing-intro" id="writing"><p class="label">Your writing</p><p>Each question in this reading has room for your own words. Write as much or as little as comes. Over time, what you write here becomes your own story of this journey, in your voice.</p><p class="wi-private">Your writing is private to you. It's kept with your free Mythograph account, so it opens on any device where you sign in, and no one else who has this link can read it.</p><p class="wi-out" hidden><a class="wi-btn" href="${signIn}">Sign in to write</a> <a class="linkish" href="${signIn}&amp;new=1">Make a free account</a></p><p class="wi-in" hidden></p><p class="wi-other" hidden>The writing for this reading is kept with a different Mythograph account. If it's yours, sign in with that one.</p></section>`
+    ? `<section class="writing-intro" id="writing"><p class="label">Your writing</p><p>Each question in this reading has room for your own words. Write as much or as little as comes. Over time, what you write here becomes your own story of this journey, in your voice.</p><p class="wi-private">Your writing is private to you. It's kept with your free Mythograph account, so it opens on any device where you sign in, and no one else who has this link can read it.</p><p class="wi-out" hidden><a class="wi-btn" href="${signIn}">Sign in to write</a> <a class="linkish" href="${signIn}&amp;new=1">Make a free account</a></p><p class="wi-in" hidden></p><details class="wi-delete" hidden><summary>Delete my writing</summary><p>This deletes everything you've written under this reading, on every device. Your reading stays as it is. It can't be undone, so save a copy as PDF first if you'd like to keep your words.</p><p><button type="button" class="wi-del-btn">Delete my writing</button> <span class="wi-del-state"></span></p></details><p class="wi-deleted" hidden>Your writing is deleted. The boxes are empty if you'd like to begin again.</p><p class="wi-other" hidden>The writing for this reading is kept with a different Mythograph account. If it's yours, sign in with that one.</p></section>`
     : "";
   const writingConfig = JSON.stringify({ token: input.writing?.token ?? null }).replace(/</g, "\\u003c");
 
@@ -304,6 +304,12 @@ h2{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(1.9rem,4
 .writing-intro p{line-height:1.6;margin:0 0 .8em}
 .writing-intro .wi-private{color:var(--muted);font-size:.95rem}
 .writing-intro .wi-btn{display:inline-block;background:var(--terra);color:#fff!important;text-decoration:none;border-radius:6px;padding:8px 16px;margin-right:12px;font-family:"DM Sans",sans-serif}
+.writing-intro .wi-delete{margin-top:1em;font-family:"DM Sans",sans-serif;font-size:.9rem;color:var(--muted)}
+.writing-intro .wi-delete summary{cursor:pointer;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.writing-intro .wi-delete p{margin:.6em 0 0}
+.writing-intro .wi-del-btn{font:inherit;background:none;border:1px solid var(--terra);color:var(--terra);border-radius:6px;padding:6px 14px;cursor:pointer}
+.writing-intro .wi-del-btn:disabled{opacity:.6;cursor:default}
+.writing-intro .wi-deleted{font-family:"DM Sans",sans-serif;font-size:.9rem;margin-top:.6em}
 @media print{.write .w-signin,.write .w-box,.writing-intro{display:none!important}.w-print{display:block}.w-print p{font-style:normal;margin:.6em 0 0}}
 .chart{font-family:"DM Sans",sans-serif;font-size:15.5px;line-height:1.65;color:var(--muted)}
 .chart summary{cursor:pointer;list-style:none;padding:10px 0;border-top:1px dashed var(--gold)}
@@ -493,12 +499,17 @@ fetch("/api/writer?token="+encodeURIComponent(tok),{credentials:"same-origin"}).
 if(!w.signedIn){showAll(".wi-out");showAll(".w-signin");return;}
 if(w.state==="someone-else"){showAll(".wi-other");return;}
 var who=document.querySelector(".wi-in");if(who){who.textContent=w.firstName?"Writing as "+w.firstName+".":"You're signed in.";who.hidden=false;}
+var resets=[],inflight=[];initDelete(tok,resets,inflight);
 return fetch("/api/writing?token="+encodeURIComponent(tok),{credentials:"same-origin"}).then(function(r){return r.ok?r.json():{writing:{}};}).then(function(d){
 var saved=(d&&d.writing)||{};
 document.querySelectorAll(".write").forEach(function(box){var key=box.dataset.w,ta=box.querySelector("textarea"),st=box.querySelector(".w-state"),timer=null,last=saved[key]||"";
 ta.value=last;box.querySelector(".w-box").hidden=false;
-function save(){var text=ta.value;if(text===last)return;st.textContent="Saving…";fetch("/api/writing",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,key:key,text:text})}).then(function(r){if(r.ok){last=text;st.textContent="Saved";}else if(r.status===401){st.textContent="You've been signed out. Your words are still here; sign in again to keep them.";}else{st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);}}).catch(function(){st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);});}
+function save(){var text=ta.value;if(text===last)return;st.textContent="Saving…";var p=fetch("/api/writing",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:tok,key:key,text:text})}).then(function(r){if(r.ok){last=text;st.textContent="Saved";}else if(r.status===401){st.textContent="You've been signed out. Your words are still here; sign in again to keep them.";}else{st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);}}).catch(function(){st.textContent="Couldn't save just now. Your words are still here; I'll try again.";timer=setTimeout(save,5000);});inflight.push(p);}
+resets.push(function(){clearTimeout(timer);last="";ta.value="";st.textContent="";});
 ta.addEventListener("input",function(){st.textContent="";clearTimeout(timer);timer=setTimeout(save,1000);});
 ta.addEventListener("blur",function(){clearTimeout(timer);save();});});});
 }).catch(function(){});}
+function initDelete(tok,resets,inflight){var d=document.querySelector(".wi-delete");if(!d)return;d.hidden=false;var btn=d.querySelector(".wi-del-btn"),st=d.querySelector(".wi-del-state"),done=document.querySelector(".wi-deleted");
+btn.addEventListener("click",function(){btn.disabled=true;st.textContent="Deleting…";Promise.all(inflight.map(function(p){return p.catch(function(){});})).then(function(){return fetch("/api/writing?token="+encodeURIComponent(tok),{method:"DELETE",credentials:"same-origin"});}).then(function(r){if(!r.ok)throw 0;resets.forEach(function(f){f();});d.open=false;st.textContent="";btn.disabled=false;if(done)done.hidden=false;}).catch(function(){btn.disabled=false;st.textContent="Couldn't delete just now. Please try again.";});});
+document.addEventListener("input",function(e){if(done&&e.target&&e.target.closest&&e.target.closest(".write"))done.hidden=true;});}
 document.addEventListener("DOMContentLoaded",initWriting);`;

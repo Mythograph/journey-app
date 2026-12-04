@@ -49,7 +49,7 @@ src/
       save-narrative.ts         POST — internal callback (shared-secret) the bg function calls to persist text (+ chart snapshot)
       tracker.ts                GET/POST ?token — the reader's four-week tracker entries, stored on the purchase
       writer.ts                 GET ?token — is the reader signed in with their Mythograph account, and is this reading's writing theirs
-      writing.ts                GET ?token / POST {token,key,text} — the reader's answers under each question; signed-in writer only
+      writing.ts                GET ?token / POST {token,key,text} / DELETE ?token — the reader's answers under each question; signed-in writer only. DELETE ("Delete my writing") removes all of it and her claim
     account/sign-in.ts          "Sign in to write": keeps the token in a 30-min cookie here, opens the account's sign-in page
     account/back.ts             Where sign-in returns: back to /journey/<token>#writing
     test-reading.ts             Private free test path: /test-reading?key=TEST_READING_KEY (&format=classic). 404 without the key. Creates an unpaid test purchase (format forced, no narrative email)
