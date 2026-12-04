@@ -111,11 +111,12 @@ into a shared package that **both** journey-app and the Story Loom app depend on
   cards: the sphere's own first-person question plus one from its shadow and
   gift, saved as writing under `sphere:<sequence>.<sphere>`; drafts for
   Cléa's voice read, 4 Dec 2026).
-  `sign-questions.ts` (one question per sign for conscious Venus, in "How
-  does what I carry come out?", and Mars, in "Where am I most tender?",
-  shown as "And one more" under To write with; no sign or chart words in the
-  question, the sign named only inside "What your chart shows"; saved as
-  `sign:venus` / `sign:mars`. Signs come from `chart.personalityLongitudes`,
+  `sign-questions.ts` (one question per sign, each with a for-instance, for
+  conscious Venus, in "How does what I carry come out?", Mars, in "Where am I
+  most tender?", and Saturn and Jupiter, both in "What keeps testing me?",
+  shown as "And one more" (and "And another") under To write with; no sign or
+  chart words in the question, the signs named only inside "What your chart
+  shows"; saved as `sign:venus`, `sign:mars`, `sign:saturn`, `sign:jupiter`. Signs come from `chart.personalityLongitudes`,
   stored on new snapshots as `longitudes`; older readings fall back to the
   middle of the planet's gate and line. Drafts for Cléa's voice read).
   The reading opens with a "What matters most" summary and closes with five

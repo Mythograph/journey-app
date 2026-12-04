@@ -11,7 +11,7 @@ export const SIGN_NAMES = [
   "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
 ] as const;
 
-export type SignPlanet = "venus" | "mars";
+export type SignPlanet = "venus" | "mars" | "saturn" | "jupiter";
 
 /** What I love and value, and how I love. */
 const VENUS: string[] = [
@@ -45,7 +45,39 @@ const MARS: string[] = [
   "How do I move toward what I want without forcing it? Where does my anger go when I don't let it out?",
 ];
 
-export const SIGN_QUESTIONS: Record<SignPlanet, string[]> = { venus: VENUS, mars: MARS };
+/** What keeps testing me: the slow teacher, the weight I carry, what I learn by living it (slice 8). */
+const SATURN: string[] = [
+  "Where do I wait for permission before I begin? What would I start if I trusted I was ready enough?",
+  "What have I had to learn about my own worth, slowly? Where do I still hold on too tightly to feel safe?",
+  "When did I start doubting my own words? What do I now know well enough to say plainly?",
+  "Who did I have to grow up for too early? What would it take to let myself be looked after?",
+  "Where do I hold back from being seen? What would I do if I gave myself the approval I wait for?",
+  "Where does 'not good enough yet' stop me? What would good enough look like, today?",
+  "Which of my relationships or promises need a firmer shape? Where do I keep the peace at my own cost?",
+  "What hard thing have I carried that taught me something? What do I keep under tight control, and why?",
+  "What did I once believe that let me down? What do I believe now, having lived it?",
+  "When did I decide I had to hold everything together? What would I put down if I could?",
+  "Where have I felt like I didn't fit? What place have I made, or could I make, where I do?",
+  "Where do my dreams stay dreams? What one small, steady habit would give them a shape?",
+];
+
+/** Where my life grows and opens (slice 8). */
+const JUPITER: string[] = [
+  "Where does my life open up when I'm brave enough to go first? What did I start that grew bigger than I expected?",
+  "What keeps growing when I tend it patiently? What do I have more of than I realise?",
+  "Which conversations or curiosities keep opening new doors for me? What am I curious about right now?",
+  "Where does my life grow when people feel at home with me? Who has felt like family without being family?",
+  "What do I give with joy that comes back to me many times over?",
+  "What skill of mine opens more doors the more I practise it? Where does doing something well bring me luck?",
+  "Who have I grown with that I couldn't have grown without? Who could I grow with next?",
+  "What did I go through that made me larger than before? What did it give me that I wouldn't trade?",
+  "What am I learning right now that I might one day pass on? Where do I feel most hopeful?",
+  "What long effort has been worth it? What would be worth giving years to next?",
+  "Which group or shared hope makes me feel bigger than myself? What future do I hope to help along?",
+  "Where do I trust something larger than my plans? When has letting go brought me more than holding on?",
+];
+
+export const SIGN_QUESTIONS: Record<SignPlanet, string[]> = { venus: VENUS, mars: MARS, saturn: SATURN, jupiter: JUPITER };
 
 /** A small example under each question, in sign order, so a reader sees how ordinary an answer can be. */
 export const SIGN_EXAMPLES: Record<SignPlanet, string[]> = {
@@ -77,15 +109,45 @@ export const SIGN_EXAMPLES: Record<SignPlanet, string[]> = {
     "For instance: I'll speak up for my neighbours at a council meeting, and almost never for myself. Being told to fit in makes me dig in.",
     "For instance: the best things in my life came when I stopped pushing. When I don't let my anger out, it turns into tiredness.",
   ],
+  saturn: [
+    "For instance: I've wanted to run a choir for years, and I keep telling myself I need more training first.",
+    "For instance: I stayed in every job far too long, because leaving felt like losing the ground under me.",
+    "For instance: I was teased for my accent at school, and I still rehearse phone calls before I make them.",
+    "For instance: I was the one who made dinner from the age of ten. I still find it hard to let anyone cook for me.",
+    "For instance: I paint every weekend and have never shown anyone. I'm waiting for someone to say it's good enough.",
+    "For instance: I've rewritten my CV eleven times and still haven't sent it.",
+    "For instance: I lend my brother money every few months, and we've never once talked about it.",
+    "For instance: I nursed my dad through his last year. Since then I don't let anyone see me cry.",
+    "For instance: I believed hard work always pays off. Now I believe in rest as much as effort.",
+    "For instance: I've been the sensible one in my family since I was a teenager. I'd like to stop being everyone's backup plan.",
+    "For instance: I never fit in at school, and now I run a monthly board-game night where nobody has to.",
+    "For instance: I've imagined a little garden café for years. Ten minutes a day writing about it would make it real enough to plan.",
+  ],
+  jupiter: [
+    "For instance: I started a walking group with two neighbours. Now there are thirty of us.",
+    "For instance: my savings, my sourdough starter and my friendships all grew the same way, a little at a time.",
+    "For instance: a chat in a train queue led to my last two jobs. Right now I can't stop reading about bees.",
+    "For instance: my kitchen table is where friends end up at midnight. My old neighbour felt more like a grandmother than my own.",
+    "For instance: I throw a birthday party for anyone who'd otherwise not have one. People still talk about them years later.",
+    "For instance: I'm the one who can fix the printer. It's how I met half the people I now love at work.",
+    "For instance: my best friend and I learned to swim at forty, together.",
+    "For instance: my divorce. It gave me a life I chose myself.",
+    "For instance: I'm learning Spanish to talk with my mother-in-law. One day I'd like to teach it to my kids.",
+    "For instance: ten years of night classes to become a nurse. Next, I'd like to give some years to our town's hospice.",
+    "For instance: our community garden. I hope my street is greener in ten years because of it.",
+    "For instance: I stopped hunting for the perfect job and said yes to a friend's odd offer. It's the best work I've done.",
+  ],
 };
 
 /** Which chapter each planet's question sits in. */
 export const SIGN_CHAPTERS: Record<SignPlanet, string> = {
   venus: "HOW DOES WHAT I CARRY COME OUT",
   mars: "WHERE AM I MOST TENDER",
+  saturn: "WHAT KEEPS TESTING ME",
+  jupiter: "WHAT KEEPS TESTING ME",
 };
 
-export const SIGN_PLANET_NAMES: Record<SignPlanet, string> = { venus: "Venus", mars: "Mars" };
+export const SIGN_PLANET_NAMES: Record<SignPlanet, string> = { venus: "Venus", mars: "Mars", saturn: "Saturn", jupiter: "Jupiter" };
 
 /** The sign (0 = Aries) of an ecliptic longitude in degrees. */
 export function signIndex(longitude: number): number {

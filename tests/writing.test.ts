@@ -62,13 +62,13 @@ test("each Gene Keys sphere's writing has its own key", () => {
 test("sign questions: 12 per planet, keys accepted, no sign or chart words in a question", async () => {
   const { SIGN_QUESTIONS, SIGN_EXAMPLES, SIGN_NAMES, signWritingKey, signIndex } = await import("../src/lib/cosmic-core/index.js");
   const { isWritingKey } = await import("../src/lib/writing.js");
-  for (const planet of ["venus", "mars"] as const) {
+  for (const planet of ["venus", "mars", "saturn", "jupiter"] as const) {
     assert.equal(SIGN_QUESTIONS[planet].length, 12);
     assert.equal(SIGN_EXAMPLES[planet].length, 12);
     for (const e of SIGN_EXAMPLES[planet]) assert.ok(!e.includes("—") && !SIGN_NAMES.some((n) => e.includes(n)), e);
     assert.ok(isWritingKey(signWritingKey(planet)));
     for (const q of SIGN_QUESTIONS[planet]) {
-      for (const w of [...SIGN_NAMES, "Venus", "Mars", "sign", "chart", "planet", "—"]) assert.ok(!q.includes(w), `${planet}: "${w}" in ${q}`);
+      for (const w of [...SIGN_NAMES, "Venus", "Mars", "Saturn", "Jupiter", "sign", "chart", "planet", "—"]) assert.ok(!q.includes(w), `${planet}: "${w}" in ${q}`);
     }
   }
   assert.equal(signIndex(0), 0);
@@ -86,4 +86,23 @@ test("gate and line midpoint lands back on the same gate and line, and in the ri
   // Gate 41 line 1 starts at 2° Aquarius, so its middle is in Aquarius (index 10).
   const { signIndex } = await import("../src/lib/cosmic-core/index.js");
   assert.equal(signIndex(gateLineMidLongitude(41, 1)), 10);
+});
+
+test("the reading page renders every sign question box, and names the signs only in the chart fold", async () => {
+  const { buildLifeQuestionsNarrative, normalizeGrammar, SIGN_NAMES } = await import("../src/lib/cosmic-core/index.js");
+  const { renderLifeQuestionsDocument } = await import("../src/lib/reading/life-questions-reading.js");
+  const { activations, profile, geneKeys } = await import("../scripts/fixtures/sample-manifestor-41.js");
+  const text = normalizeGrammar(buildLifeQuestionsNarrative({ profile, geneKeys, activations }));
+  const html = renderLifeQuestionsDocument({
+    text, profile, geneKeys, activations,
+    bodygraph: { definedCenters: new Set(), definedChannels: [], personalityGates: new Set(), designGates: new Set() },
+    signs: { venus: 0, mars: 10, saturn: 3, jupiter: 7 },
+    writing: { token: "jny_test" },
+  });
+  for (const k of ["venus", "mars", "saturn", "jupiter"]) assert.ok(html.includes(`data-w="sign:${k}"`), k);
+  assert.ok(html.includes("And another"));
+  assert.ok(html.includes("Your Saturn is in Cancer and your Jupiter is in Scorpio."));
+  // A sign name appears in a question block only inside the chart fold's note.
+  const prompts = html.match(/<div class="more-q">[\s\S]*?<\/div><\/div>/g) ?? [];
+  for (const p of prompts) assert.ok(!SIGN_NAMES.some((n) => p.includes(n)), p.slice(0, 120));
 });

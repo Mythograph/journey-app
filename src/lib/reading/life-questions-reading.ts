@@ -209,12 +209,17 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
       return `<p class="${j === 0 && hasChart ? "mirror" : "say"}">${esc(v)}</p>`;
     }).join("");
     const write = ch.prompt ? writeBox(ch.key, ch.title) : "";
-    const signPlanet = (Object.keys(SIGN_CHAPTERS) as SignPlanet[]).find(k => SIGN_CHAPTERS[k] === ch.key);
-    const sign = signPlanet ? input.signs?.[signPlanet] : undefined;
-    const signQ = signPlanet && sign != null ? SIGN_QUESTIONS[signPlanet][sign] : "";
-    const more = signQ ? `<div class="more-q"><p class="label">And one more</p><p>${esc(signQ)}</p><p class="sp-ex">${esc(SIGN_EXAMPLES[signPlanet!][sign!])}</p>${writeBox(signWritingKey(signPlanet!), ch.title)}</div>` : "";
+    const signPlanets = (Object.keys(SIGN_CHAPTERS) as SignPlanet[]).filter(k => SIGN_CHAPTERS[k] === ch.key && input.signs?.[k] != null);
+    const MORE_LABELS = ["And one more", "And another"];
+    const more = signPlanets.map((sp, k) => {
+      const sign = input.signs![sp]!;
+      return `<div class="more-q"><p class="label">${MORE_LABELS[k] ?? MORE_LABELS[1]}</p><p>${esc(SIGN_QUESTIONS[sp][sign])}</p><p class="sp-ex">${esc(SIGN_EXAMPLES[sp][sign])}</p>${writeBox(signWritingKey(sp), ch.title)}</div>`;
+    }).join("");
+    const placed = signPlanets.map(sp => `your ${SIGN_PLANET_NAMES[sp]} is in ${SIGN_NAMES[input.signs![sp]!]}`);
+    const signNote = placed.length
+      ? `<p class="sign-note">${placed.join(" and ").replace(/^y/, "Y")}. ${placed.length > 1 ? `The questions under "${MORE_LABELS[0]}" and "${MORE_LABELS[1]}" come` : `The question under "${MORE_LABELS[0]}" comes`} from there.</p>`
+      : "";
     const prompt = ch.prompt || more ? `<aside class="prompt">${ch.prompt ? `<p class="label">To write with</p><p>${esc(ch.prompt)}</p>${write}` : ""}${more}</aside>` : "";
-    const signNote = signQ ? `<p class="sign-note">Your ${SIGN_PLANET_NAMES[signPlanet!]} is in ${SIGN_NAMES[sign!]}. The question under "And one more" comes from there.</p>` : "";
     let chart = "";
     if (hasChart) {
       const merged = new Map<string, Set<string>>();

@@ -57,7 +57,7 @@ const page = renderLifeQuestionsDocument({
   profile,
   geneKeys,
   activations,
-  signs: { venus: signOf("Venus"), mars: signOf("Mars") },
+  signs: { venus: signOf("Venus"), mars: signOf("Mars"), saturn: signOf("Saturn"), jupiter: signOf("Jupiter") },
   bodygraph: {
     definedCenters: new Set<CenterName>(chans.flatMap(c => c.centers) as CenterName[]),
     definedChannels: chans.map(c => c.gates),

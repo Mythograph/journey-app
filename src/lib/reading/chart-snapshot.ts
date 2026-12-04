@@ -72,7 +72,7 @@ export interface ReadingInputs {
   profile: HumanDesignProfile;
   geneKeys: GeneKeysProfile;
   activations: Activation[];
-  /** Sign (0 = Aries) of conscious Venus and Mars, for their writing questions. */
+  /** Sign (0 = Aries) of conscious Venus, Mars, Saturn and Jupiter, for their writing questions. */
   signs: Partial<Record<SignPlanet, number>>;
   bodygraph: {
     definedCenters: Set<CenterName>;
@@ -91,7 +91,7 @@ export interface ReadingInputs {
  */
 export function signsFromChart(chart: Chart): Partial<Record<SignPlanet, number>> {
   const out: Partial<Record<SignPlanet, number>> = {};
-  for (const [key, name] of [["venus", "Venus"], ["mars", "Mars"]] as const) {
+  for (const [key, name] of [["venus", "Venus"], ["mars", "Mars"], ["saturn", "Saturn"], ["jupiter", "Jupiter"]] as const) {
     const lon = chart.personalityLongitudes?.[name];
     if (lon != null) { out[key] = signIndex(lon); continue; }
     const a = chart.personalityActivations.find((x) => x.planet === name);
