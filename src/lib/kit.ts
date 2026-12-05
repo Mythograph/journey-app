@@ -66,8 +66,9 @@ export async function addToKit(email: string, env: Env, fetchImpl: typeof fetch 
 }
 
 /**
- * Sends a purchase's opt-in to Kit once. Skipped for test purchases, when she
- * didn't tick the box, or when it already went. Tried when she submits the
+ * Sends a purchase's opt-in to Kit once. Skipped when she didn't tick the box,
+ * or when it already went. Test purchases send too, since the tick is explicit:
+ * that's how Cléa checks it works from /test-reading. Tried when she submits the
  * form, and again when her reading is saved, in case Kit was down the first time.
  */
 export async function sendOptInOnce(token: string, env: Env, fetchImpl?: typeof fetch): Promise<KitResult | { ok: true; skipped: string }> {
@@ -75,7 +76,6 @@ export async function sendOptInOnce(token: string, env: Env, fetchImpl?: typeof 
   if (!purchase) return { ok: false, error: "unknown token" };
   const o = purchase.hearFromClea;
   if (!o) return { ok: true, skipped: "not asked" };
-  if (purchase.test) return { ok: true, skipped: "test" };
   if (o.sentToKitAt) return { ok: true, skipped: "already sent" };
   const r = await addToKit(o.email, env, fetchImpl);
   if (r.ok) await updatePurchase(token, { hearFromClea: { ...o, sentToKitAt: new Date().toISOString() } });

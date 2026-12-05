@@ -262,7 +262,7 @@ the buyer's email and changeable (gifted readings). Only then is that email
 (nothing else) sent straight to Kit from `src/lib/kit.ts`: added as a
 subscriber, then tagged. Stored on the purchase as `hearFromClea`
 ({email, at, sentToKitAt}); tried on submit and again in `save-narrative`, once
-each; test purchases skip it. The free chart has no box (Cléa, 5 Dec: later).
+each; test purchases send too (the tick is explicit), so `/test-reading` can check it. The free chart has no box (Cléa, 5 Dec: later).
 The privacy notice (`src/lib/legal.ts`) names Kit.
 
 ## Pages / routes
@@ -316,7 +316,7 @@ POST with `&confirm=send` sends). Tests: `npm test`.
 - `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` (secret), `PADDLE_ENV` (`sandbox`/`production`)
 - `PUBLIC_PADDLE_CLIENT_TOKEN`, `PUBLIC_PADDLE_PRICE_JOURNEY`, `PUBLIC_PADDLE_ENV` (public, used in the page)
 - `RESEND_API_KEY` — the site's emails (link after purchase, reading ready). Without it no email goes out and the payment webhooks answer 500 so they retry.
-- `KIT_API_KEY` — secret, a Kit v4 key. `KIT_TAG_NAME` (default `Journey-purchaser`) or `KIT_TAG_ID` pick the tag. Used only for the opt-in below.
+- `KIT_API_KEY` — secret, a Kit v4 key. `KIT_TAG_NAME` (default `Journey-purchaser`) or `KIT_TAG_ID` pick the tag. Used only for the "Hear from Cléa" opt-in.
 - `MAKE_WEBHOOK_URL`, `MAKE_NARRATIVE_WEBHOOK_URL` — optional copies to Make.com (Kit tags and the like); they no longer send email.
 - `INTERNAL_CALLBACK_SECRET` — guards `/api/save-narrative`
 - `TOKEN_SECRET` — HMAC salt for purchase tokens

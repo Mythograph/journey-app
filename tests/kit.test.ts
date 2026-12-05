@@ -47,15 +47,15 @@ test("without a key or a matching tag, nothing is sent and it says why", async (
   assert.equal(calls.length, 1);
 });
 
-test("once each: not asked, test purchases and already-sent are skipped; a failure is tried again later", async () => {
+test("once each: not asked and already-sent are skipped, test purchases send (the tick is explicit); a failure is tried again later", async () => {
   const base: Purchase = { token: "jny_kit1", email: "buyer@b.co", name: "", stripeSessionId: "s", paidAt: new Date().toISOString() };
   await savePurchase(base);
   const { f, calls } = fakeKit();
   assert.deepEqual(await sendOptInOnce("jny_kit1", env, f), { ok: true, skipped: "not asked" });
 
   await savePurchase({ ...base, token: "jny_kit2", test: true, hearFromClea: { email: "a@b.co", at: "x" } });
-  assert.deepEqual(await sendOptInOnce("jny_kit2", env, f), { ok: true, skipped: "test" });
-  assert.equal(calls.length, 0);
+  assert.deepEqual(await sendOptInOnce("jny_kit2", env, f), { ok: true });
+  assert.equal(calls.length, 3);
 
   await savePurchase({ ...base, token: "jny_kit3", hearFromClea: { email: "friend@b.co", at: "x" } });
   const down = fakeKit({ fail: "/subscribers" });
