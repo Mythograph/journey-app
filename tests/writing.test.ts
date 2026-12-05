@@ -164,7 +164,7 @@ test("the last step offers a seed sentence from her cross, in everyday words", a
   const { profile } = await import("../scripts/fixtures/sample-manifestor-41.js");
   assert.equal(Object.keys(CROSS_SEEDS).length, 64);
   for (const g of Object.keys(GATES)) {
-    for (const line of [CROSS_SEEDS[Number(g)].ra, CROSS_SEEDS[Number(g)].la]) {
+    for (const line of Object.values(CROSS_SEEDS[Number(g)])) {
       assert.ok(line.startsWith("I'm here to ") && line.endsWith("."), `${g}: ${line}`);
       assert.deepEqual(findChartWords(line), [], `${g}: ${line}`);
       assert.ok(!/—|\b(vibration|resonance|authentic|awakening|frequency|genuine)/i.test(line), `${g}: ${line}`);
@@ -172,7 +172,9 @@ test("the last step offers a seed sentence from her cross, in everyday words", a
   }
   const ra = { ...profile, sunConscious: 36, incarnationCross: "Right Angle Cross of Eden 1" };
   assert.ok(crossSeed(ra).startsWith("I'm here to walk into what's raw and new"));
-  assert.equal(crossSeed({ ...ra, incarnationCross: "Juxtaposition Cross of Crisis" }), CROSS_SEEDS[36].la);
+  assert.equal(crossSeed({ ...ra, incarnationCross: "Juxtaposition Cross of Crisis" }), CROSS_SEEDS[36].jux);
+  assert.equal(crossSeed({ ...ra, incarnationCross: "Left Angle Cross of the Plane" }), CROSS_SEEDS[36].la);
+  assert.equal(crossSeed({ ...ra, incarnationCross: undefined, profileConscious: 4, profileUnconscious: 1 }), CROSS_SEEDS[36].jux);
   assert.equal(crossSeed({ ...ra, incarnationCross: undefined, profileConscious: 4, profileUnconscious: 6 }), CROSS_SEEDS[36].ra);
   assert.equal(crossSeed({ ...ra, incarnationCross: undefined, profileConscious: 5, profileUnconscious: 1 }), CROSS_SEEDS[36].la);
   assert.ok(carrySentenceStep(ra).voice.includes(`"${CROSS_SEEDS[36].ra}"`));

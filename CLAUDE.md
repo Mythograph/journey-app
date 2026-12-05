@@ -124,9 +124,10 @@ into a shared package that **both** journey-app and the Story Loom app depend on
   stored on new snapshots as `longitudes`; older readings fall back to the
   middle of the planet's gate and line. Drafts for Cléa's voice read).
   `cross-seeds.ts` (a seed sentence for every incarnation cross, keyed by the
-  conscious Sun's gate: `ra` for Right Angle, `la` for Left Angle and
-  Juxtaposition, which share their four gates. One sentence, every gate a beat:
-  what I walk into, what steadies me, what I bring back. Everyday words only.
+  conscious Sun's gate: `ra` Right Angle, `la` Left Angle, `jux` Juxtaposition,
+  192 lines. One sentence, the gates as beats: what I walk into, what steadies
+  me, what I bring back; checked against `cross-descriptions.ts`, and where the
+  cross's theme and the beats pull apart, the theme leads. Everyday words only.
   The last step, "What sentence will I carry?", shows it through
   `carrySentenceStep`, which the reading page also calls so older readings get
   it too. Log Book, 5 Dec 2026; drafts for Cléa's voice read).
