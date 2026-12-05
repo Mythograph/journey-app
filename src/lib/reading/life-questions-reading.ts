@@ -133,6 +133,17 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
   const chapters = parseChapters(text);
   // The last step is drawn from the chart each time, so readings made before
   // its seed sentence existed (5 Dec 2026) show it too.
+  // The experiment's three practices are drawn from the chart each time too,
+  // so older readings show their gentler wording (5 Dec 2026).
+  const experiment = chapters.find((c) => c.key === "WHAT IS MY EXPERIMENT");
+  if (experiment) {
+    const now = experimentPractices(profile);
+    experiment.voice = experiment.voice.map((v) => {
+      const m = v.match(/^(\d)\. /);
+      const pr = m ? now[Number(m[1]) - 1] : undefined;
+      return pr ? `${m![1]}. ${pr.title} ${pr.detail}` : v.replace("I practice three things:", "I try three things:");
+    });
+  }
   const carry = chapters.find((c) => c.key === "WHAT SENTENCE WILL I CARRY");
   if (carry) Object.assign(carry, carrySentenceStep(profile));
 

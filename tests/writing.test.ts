@@ -194,5 +194,12 @@ test("the four weeks are a place to notice, with no daily boxes, and step 5 poin
   assert.ok(tracker.includes("Your four weeks") && tracker.includes("What I noticed"));
   assert.ok(!tracker.includes('type="checkbox"') && !tracker.includes('class="tally"') && !tracker.includes("Check off"));
   for (const k of ["expect", "week1", "week4", "final"]) assert.ok(tracker.includes(`data-k="${k}"`), k);
+  assert.ok(!/Track my|Each day, I|jot down/.test(html));
+  const older = renderLifeQuestionsDocument({
+    text: text.replace("1. Inform before I act. When I'm about to make a move, I let the people it touches know first, and notice what changes when I do.", "1. Inform before I act. Each day, I tell at least one person what I'm about to do before I do it, starting with whoever it affects most.").replace("I try three things:", "I practice three things:"),
+    profile, geneKeys, activations,
+    bodygraph: { definedCenters: new Set(), definedChannels: [], personalityGates: new Set(), designGates: new Set() },
+  });
+  assert.ok(!older.includes("Each day, I tell") && older.includes("I try three things:") && older.includes("notice what changes when I do"));
   assert.match(html, /In <a href="#ch-\d+">What is my life about\?<\/a>, I read what my life keeps returning to\./);
 });

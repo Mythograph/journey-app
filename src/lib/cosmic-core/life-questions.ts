@@ -1334,18 +1334,18 @@ function joinClausesPlain(items: string[]): string {
 // ─── Writing It Forward: five steps, from reading to living ──────────────────
 
 const STRATEGY_PRACTICE: Record<HdTypeName, string> = {
-  "Manifestor": "Inform before I act. Each day, I tell at least one person what I'm about to do before I do it, starting with whoever it affects most.",
-  "Generator": "Respond before I commit. Before any yes, I turn the question into a yes-or-no and listen for my gut's answer.",
-  "Manifesting Generator": "Respond, then inform. I wait for my gut's yes, then tell the people my speed will affect before I leap.",
-  "Projector": "Wait for the invitation. I notice when I'm asked for my insight, and offer it only then.",
-  "Reflector": "Take my time. I pick one decision and give it the full four weeks, noticing how it feels each week.",
+  "Manifestor": "Inform before I act. When I'm about to make a move, I let the people it touches know first, and notice what changes when I do.",
+  "Generator": "Respond before I commit. Before a yes, I turn the question into a yes-or-no and listen for my gut's answer.",
+  "Manifesting Generator": "Respond, then inform. I wait for my gut's yes, then let the people my speed will affect know before I leap.",
+  "Projector": "Wait for the invitation. I notice when I'm asked for my insight, and how it lands when I offer it then.",
+  "Reflector": "Take my time. I pick one decision and give it the full four weeks, noticing how it feels as the weeks go by.",
 };
 
 const AUTHORITY_PRACTICE: Record<Authority, string> = {
-  "Emotional": "No big yes on the same day. I sleep on every decision that matters, and check how it feels across a few different moods.",
-  "Sacral": "Let my gut answer first. I answer out loud with my body's yes or no before my mind builds a case.",
-  "Splenic": "Trust the first quiet knowing. At least once a day, I act on it without asking it to explain itself.",
-  "Ego Manifested": "Promise only what I want. Each time I catch myself saying \"I should,\" I pause and check whether my heart is in it.",
+  "Emotional": "No big yes on the same day. I sleep on the decisions that matter, and notice how they feel across a few different moods.",
+  "Sacral": "Let my gut answer first. I let my body say yes or no before my mind builds a case.",
+  "Splenic": "Trust the first quiet knowing. When it comes, I try acting on it without asking it to explain itself.",
+  "Ego Manifested": "Promise only what I want. When I catch myself saying \"I should,\" I pause and check whether my heart is in it.",
   "Ego Projected": "Hear my own want. I talk one decision through with someone who listens, until I hear what I actually want.",
   "Self-Projected": "Talk it out. I talk one decision through out loud with a good listener and notice what sounds true.",
   "Mental Projected": "Change the setting. I talk one decision through with someone I trust, in a place where I feel well.",
@@ -1354,11 +1354,11 @@ const AUTHORITY_PRACTICE: Record<Authority, string> = {
 };
 
 const NOT_SELF_PRACTICE: Record<HdTypeName, string> = {
-  "Manifestor": "Track my anger. When it flares, I jot down what happened just before. Usually it's telling me I feel held back, or pulled into something that isn't my urge, or worn out from keeping everyone else comfortable.",
-  "Generator": "Track my frustration. When it shows up, I note what I said yes to without my gut.",
-  "Manifesting Generator": "Track frustration and anger. Each time, I note whether I skipped responding or skipped informing.",
-  "Projector": "Track my bitterness. When it shows up, I note where I gave without being invited.",
-  "Reflector": "Track my disappointment. When it shows up, I note where I rushed, or where I am and who I'm with.",
+  "Manifestor": "Notice my anger. When it flares, I get curious about what happened just before. Usually it's telling me I feel held back, or pulled into something that isn't my urge, or worn out from keeping everyone else comfortable.",
+  "Generator": "Notice my frustration. When it shows up, I get curious about what I said yes to without my gut.",
+  "Manifesting Generator": "Notice frustration and anger. When they show up, I get curious about whether I skipped responding or skipped informing.",
+  "Projector": "Notice my bitterness. When it shows up, I get curious about where I gave without being invited.",
+  "Reflector": "Notice my disappointment. When it shows up, I get curious about where I rushed, or where I am and who I'm with.",
 };
 
 export interface ExperimentPractice {
@@ -1433,7 +1433,7 @@ function buildWritingForward(p: HumanDesignProfile, gk: GeneKeysProfile): string
 
   const items = experimentPractices(p).map((pr, i) => `${i + 1}. ${pr.title} ${pr.detail}`);
   const step3 = withPrompt("WHAT IS MY EXPERIMENT", [], p, [
-    `Human Design only becomes real when I test it. For the next four weeks${t ? `, as a ${t.name} with ${AUTHORITY_NAME[auth]} authority` : ""}, I practice three things:`,
+    `Human Design only becomes real when I test it. For the next four weeks${t ? `, as a ${t.name} with ${AUTHORITY_NAME[auth]} authority` : ""}, I try three things:`,
     ...items,
     "At the end of the four weeks, I look back at what changed. That's my evidence, and it's worth more than anything in this reading.",
   ]);
