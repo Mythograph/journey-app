@@ -33,6 +33,11 @@ export interface Purchase {
   writerClaimedAt?: string;
   /** What the reader wrote under each question, keyed by the chapter's heading. Only the writer can read it. */
   writing?: Record<string, { text: string; at: string }>;
+  /**
+   * She ticked "I'd like to hear from Cléa now and then" (5 Dec 2026): the email
+   * she gave, when she ticked, and when it reached Kit. Unset if she didn't tick.
+   */
+  hearFromClea?: { email: string; at: string; sentToKitAt?: string };
 }
 
 // ── Token creation ─────────────────────────────────────────────────────────────

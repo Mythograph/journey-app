@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getPurchase, savePurchase } from "../../lib/purchases.js";
 import { envOf, sendReadyEmailOnce } from "../../lib/fulfil.js";
+import { sendOptInOnce } from "../../lib/kit.js";
 import type { ChartSnapshot } from "../../lib/reading/chart-snapshot.js";
 
 // Internal callback used by the background function after narrative generation.
@@ -37,6 +38,9 @@ export const POST: APIRoute = async ({ request }) => {
   // reading: it's logged, and the reading page itself still shows it.
   const sent = await sendReadyEmailOnce(token, envOf(import.meta.env));
   if (!sent.ok) console.error("Journey ready email failed:", token.slice(0, 10), sent.error);
+  // A second try at her "hear from Cléa" opt-in, in case Kit was down when she ticked it.
+  const kit = await sendOptInOnce(token, envOf(import.meta.env));
+  if (!kit.ok) console.error("Journey Kit opt-in failed:", token.slice(0, 10), kit.error);
   return new Response(JSON.stringify({ ok: true }), {
     headers: { "Content-Type": "application/json" },
   });

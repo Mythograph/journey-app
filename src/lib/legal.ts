@@ -6,7 +6,7 @@
  * Plain text only: each paragraph is one string.
  */
 
-export const LEGAL_UPDATED = "4 December 2026";
+export const LEGAL_UPDATED = "5 December 2026";
 export const CONTACT_EMAIL = "clea@mythograph.co";
 
 export interface LegalSection {
@@ -135,6 +135,7 @@ export const PRIVACY: LegalPage = {
         "When you buy: your name and email, from Stripe, and the payment's reference. We never see or keep your card details.",
         "For your reading: the name you enter, your birth date, time and place, the reading written from them, and anything you fill in on the reading's four-week tracker.",
         "For your writing: anything you write under the reading's questions, kept with the reading and tied to your free Mythograph account, so only you can open it. When you sign in, we check with your Mythograph account who you are; it never sees your reading or its private link.",
+        "If you tick \"I'd like to hear from Cléa now and then\" when you add your birth details: the email you give there and when you ticked.",
         "For the free chart: the birth details you enter are used to draw the chart and aren't kept.",
       ],
     },
@@ -147,13 +148,13 @@ export const PRIVACY: LegalPage = {
     {
       heading: "Who helps us",
       paragraphs: [
-        "Netlify hosts the site and stores readings. Stripe takes payments. Resend sends our emails. LocationIQ turns a birthplace into map coordinates. Each sees only what it needs for its part. Your free Mythograph account, run by Mythograph, opens your writing.",
+        "Netlify hosts the site and stores readings. Stripe takes payments. Resend sends our emails. Kit sends Cléa's occasional notes, and gets only your email address, only if you ask for them. LocationIQ turns a birthplace into map coordinates. Each sees only what it needs for its part. Your free Mythograph account, run by Mythograph, opens your writing.",
       ],
     },
     {
       heading: "Emails",
       paragraphs: [
-        "We email you twice: the link to your reading after you buy, and a note when the reading is ready. Nothing else, unless you sign up for something separately.",
+        "We email you twice: the link to your reading after you buy, and a note when the reading is ready. Nothing else, unless you tick \"I'd like to hear from Cléa now and then\" when you add your birth details, or sign up for something separately. If you tick it, your email address goes to Kit, which sends Cléa's notes, and every note has a link to unsubscribe.",
       ],
     },
     {
