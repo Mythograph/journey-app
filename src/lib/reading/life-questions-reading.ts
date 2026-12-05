@@ -31,6 +31,7 @@ import {
   signWritingKey,
   type SignPlanet,
   experimentPractices,
+  carrySentenceStep,
   toSecondPerson,
   type Activation,
   type HumanDesignProfile,
@@ -131,6 +132,10 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
   const { profile, geneKeys, activations } = input;
   const text = OLDER_WORDING.reduce((t, [from, to]) => t.replace(from, to), input.text);
   const chapters = parseChapters(text);
+  // The last step is drawn from the chart each time, so readings made before
+  // its seed sentence existed (5 Dec 2026) show it too.
+  const carry = chapters.find((c) => c.key === "WHAT SENTENCE WILL I CARRY");
+  if (carry) Object.assign(carry, carrySentenceStep(profile));
 
   const bodygraph = (focus?: { gates: number[]; centers: string[] }) => renderBodygraph({
     definedCenters: input.bodygraph.definedCenters,

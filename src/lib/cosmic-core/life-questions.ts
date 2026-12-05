@@ -24,6 +24,7 @@
 //     by number and name without re-explaining.
 //   - Chiron is narrated but never defines a channel or center.
 
+import { crossSeed } from "./cross-seeds.js";
 import { GATES, type GateBand, type GateField } from "./gates.js";
 import { TYPE_PROFILES, type HdTypeName } from "./types.js";
 import { PROFILE_LINES } from "./profiles.js";
@@ -389,8 +390,7 @@ const PROMPTS: Record<string, (p: HumanDesignProfile) => string> = {
     "What do I expect to notice by the end of four weeks? Write it down today, so I can come back and compare.",
   "WHAT IS MY FIRST STEP": () =>
     "Write the scene in the present tense: where I am, who's there, and the first thing I do. Stop at the moment I act, and leave the outcome unwritten.",
-  "WHAT SENTENCE WILL I CARRY": () =>
-    "Draft it rough, then cut until every word earns its place. Say it out loud. If it sounds like me and I could steer by it on a hard day, it's my line.",
+  "WHAT SENTENCE WILL I CARRY": (p) => carrySentenceStep(p).prompt,
   "WHERE IS MY LIFE PULLING ME": () =>
     "What would it mean to lean all the way into where I am going, instead of half-protecting myself from it?",
 };
@@ -1385,6 +1385,33 @@ export function experimentPractices(p: HumanDesignProfile): ExperimentPractice[]
   return out;
 }
 
+/**
+ * The last step, "What sentence will I carry?" (Log Book, 5 Dec 2026): the
+ * reading offers a seed from her incarnation cross (cross-seeds.ts), and her
+ * task is to keep the part that's most hers and say it her way. The reading
+ * page also calls this, so readings made before the seed existed show it too.
+ */
+export function carrySentenceStep(p: HumanDesignProfile): { voice: string[]; prompt: string } {
+  const seed = crossSeed(p);
+  const close = "It's the seed of how I talk about myself, in my bio, with someone new, or when I'm deciding what to say yes to. This is where the reading ends and my story keeps going.";
+  if (!seed) return {
+    voice: [
+      "Last, I write one sentence I can carry: something that holds my design and the direction I'm walking in, plain enough to say on an ordinary morning.",
+      close,
+    ],
+    prompt: "Draft it rough, then cut until every word earns its place. Say it out loud. If it sounds like me and I could steer by it on a hard day, it's my line.",
+  };
+  return {
+    voice: [
+      "Last, I write one sentence I can carry. I don't have to start from nothing. Everything in my chart points one way, and put in a single sentence, it sounds like this:",
+      `"${seed}"`,
+      "That's the whole of it, and it's more than I can carry. My sentence is the part of it that's most mine, said my way, plain enough to say on an ordinary morning.",
+      close,
+    ],
+    prompt: "Which part of that sentence is most mine? I keep that part, change what doesn't fit, and say it my way. If it sounds like me and I could steer by it on a hard day, it's my line.",
+  };
+}
+
 function buildWritingForward(p: HumanDesignProfile, gk: GeneKeysProfile): string[] {
   const type = p.type || null;
   const auth: Authority = p.authority ?? "None";
@@ -1416,10 +1443,7 @@ function buildWritingForward(p: HumanDesignProfile, gk: GeneKeysProfile): string
     gift ? `It doesn't need to be big. It just needs to give my gift of ${gift} a little more room than it had last week.` : "It doesn't need to be big. It just needs to give my gifts a little more room than they had last week.",
   ]);
 
-  const step5 = withPrompt("WHAT SENTENCE WILL I CARRY", [], p, [
-    "Last, I write one sentence I can carry: something that holds my design and the direction I'm walking in, plain enough to say on an ordinary morning.",
-    "It's the seed of how I talk about myself, in my bio, with someone new, or when I'm deciding what to say yes to. This is where the reading ends and my story keeps going.",
-  ]);
+  const step5 = withPrompt("WHAT SENTENCE WILL I CARRY", [], p, carrySentenceStep(p).voice);
 
   return [step1, step2, step3, step4, step5];
 }
