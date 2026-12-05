@@ -312,7 +312,7 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
 <style>
 ${READING_CSS}
 </style></head><body><div class="wrap">
-<header class="topbar"><a class="brand" href="/">Mythograph</a><button type="button" class="pdf-btn" onclick="printReading()">Download PDF</button></header>
+<header class="topbar"><a class="brand" href="/">Mythograph</a><span class="pdf-btns"><button type="button" class="linkish write-pdf" onclick="printToWrite()" title="A smaller page for a reMarkable or tablet, with lined space under every question">PDF to write in</button><button type="button" class="pdf-btn" onclick="printReading()">Download PDF</button></span></header>
 ${toc}
 <section class="cover"><p>Mythograph</p><h1>My Journey Narrative</h1>${input.name ? `<p class="who">${esc(input.name)}</p>` : ""}${input.subtitle ? `<p>${esc(input.subtitle)}</p>` : ""}${rename}</section>
 ${primer}
@@ -541,6 +541,32 @@ figcaption{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top
 .brand{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);text-decoration:none}
 .pdf-btn{font-family:"DM Sans",sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--terra);border:none;border-radius:999px;padding:9px 16px;cursor:pointer}
 .pdf-btn:hover{background:#a84a2f}
+.pdf-btns{display:flex;align-items:center;gap:14px}
+.write-pdf{border:0;cursor:pointer;font-family:"DM Sans",sans-serif}
+/* "PDF to write in" (5 Dec 2026): a 3:4 page (fits reMarkable 2, Paper Pro and most tablets),
+   each chapter on a fresh page, ruled lines under every question. The page size is set by
+   printToWrite() so the ordinary Download PDF stays on letter paper. */
+@media print{
+  html.print-write{font-size:13px}
+  html.print-write body{font-size:11.5pt;line-height:1.55}
+  html.print-write .cover{padding:22vh 0 10vh}
+  html.print-write .part{padding:18vh 0 0}
+  html.print-write .chapter{break-before:page;border-top:none;padding-top:0}
+  html.print-write .graph svg{max-width:2.3in!important}
+  html.print-write .weave{break-before:page}
+  html.print-write .weave-tools,html.print-write .weave-state,html.print-write .weave-save,html.print-write .wi-private,html.print-write .weave .cw,html.print-write .sl-bring,html.print-write .write-pdf{display:none!important}
+  html.print-write .write .w-print{display:block}
+  html.print-write .write .w-print::after{content:"";display:block;height:2.6in;margin-top:.12in;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent .32in,#cfc5b6 .32in,#cfc5b6 calc(.32in + .7pt));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.print-write .cards{grid-template-columns:1fr!important;gap:14px}
+  html.print-write .primer>summary{border:none;padding:0 0 12px;font-size:1.5rem}
+  html.print-write .chart{break-before:page;margin-top:0}
+  html.print-write .chart>summary{break-after:avoid}
+  html.print-write .chapter>.voice>.prompt{break-before:page;break-inside:auto}
+  html.print-write .chapter>.voice>.prompt .write .w-print::after{height:5.4in}
+  html.print-write .sphere .write .w-print::after{height:1.6in}
+  html.print-write .weave .write .w-print::after{height:5.6in}
+  html.print-write .tracker textarea{min-height:1.3in;border:none;border-radius:0;background-color:transparent;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent .32in,#cfc5b6 .32in,#cfc5b6 calc(.32in + .7pt));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 .cover .who{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(1.2rem,3vw,1.6rem);letter-spacing:.01em;text-transform:none;color:var(--muted);margin:.2em 0 .6em}
 .rename{font-family:"DM Sans",sans-serif;font-size:.78rem;color:var(--soft);margin-top:10px}
 .rename summary{cursor:pointer}
@@ -583,6 +609,7 @@ function initTracker(){var server=CFG.initial||{};var st=Object.keys(server).len
 document.addEventListener("DOMContentLoaded",initTracker);
 document.addEventListener("DOMContentLoaded",function(){try{var links={};document.querySelectorAll(".toc a[data-ch]").forEach(function(a){links[a.dataset.ch]=a;});var current=null;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var a=links[e.target.id];if(a&&a!==current){if(current)current.classList.remove("on");a.classList.add("on");current=a;var tr=a.closest(".toc-track");if(tr){var l=a.offsetLeft-tr.clientWidth/2+a.clientWidth/2;tr.scrollTo({left:l,behavior:"smooth"});}}}});},{rootMargin:"-40% 0px -55% 0px"});document.querySelectorAll("article.chapter[id]").forEach(function(el){io.observe(el);});}catch(e){}});
 function printTracker(){var h=document.documentElement;var src=document.getElementById("tracker");if(!src)return;var root=document.createElement("div");root.id="print-root";var copy=src.cloneNode(true);var a=src.querySelectorAll("[data-k]"),b=copy.querySelectorAll("[data-k]");a.forEach(function(el,i){if(el.type==="checkbox")b[i].checked=el.checked;else b[i].value=el.value;});copy.removeAttribute("id");root.appendChild(copy);document.body.appendChild(root);h.classList.add("print-tracker");var done=function(){h.classList.remove("print-tracker");root.remove();window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();}
+function printToWrite(){var h=document.documentElement;h.classList.add("print-write");var s=document.createElement("style");s.textContent="@media print{@page{size:6in 8in;margin:.5in .55in .6in}@page{@bottom-center{content:counter(page);font-family:DM Sans,sans-serif;font-size:8pt;color:#8a8178}}}";document.head.appendChild(s);var done=function(){h.classList.remove("print-write");s.remove();window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);printReading();}
 function printReading(){fillWritingForPrint();var opened=[];document.querySelectorAll("details").forEach(function(d){if(!d.open&&!d.classList.contains("rename")){d.open=true;opened.push(d);}});var done=function(){opened.forEach(function(d){d.open=false;});window.removeEventListener("afterprint",done);};window.addEventListener("afterprint",done);window.print();}
 (function(){try{var wide=window.matchMedia("(min-width:960px)");var set=function(){document.querySelectorAll("details.chart").forEach(function(d){if(wide.matches)d.open=true;});};set();wide.addEventListener("change",set);}catch(e){}})();
 var WCFG={};try{WCFG=JSON.parse(document.getElementById("writing-config").textContent||"{}")}catch(e){}
