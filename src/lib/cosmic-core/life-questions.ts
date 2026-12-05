@@ -1403,7 +1403,7 @@ export function carrySentenceStep(p: HumanDesignProfile): { voice: string[]; pro
   };
   return {
     voice: [
-      "Last, I write one sentence I can carry. I don't have to start from nothing. Everything in my chart points one way, and put in a single sentence, it sounds like this:",
+      "Last, I write one sentence I can carry. I don't have to start from nothing. In \"What is my life about?\", I read what my life keeps returning to. Put in a single sentence, it sounds like this:",
       `"${seed}"`,
       "That's the whole of it, and it's more than I can carry. My sentence is the part of it that's most mine, said my way, plain enough to say on an ordinary morning.",
       close,

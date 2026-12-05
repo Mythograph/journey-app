@@ -180,3 +180,19 @@ test("the last step offers a seed sentence from her cross, in everyday words", a
   assert.ok(carrySentenceStep(ra).voice.includes(`"${CROSS_SEEDS[36].ra}"`));
   assert.ok(carrySentenceStep({ ...ra, sunConscious: null }).voice[0].includes("one sentence I can carry"));
 });
+
+test("the four weeks are a place to notice, with no daily boxes, and step 5 points back to the long version", async () => {
+  const { buildLifeQuestionsNarrative, normalizeGrammar } = await import("../src/lib/cosmic-core/index.js");
+  const { renderLifeQuestionsDocument } = await import("../src/lib/reading/life-questions-reading.js");
+  const { activations, profile, geneKeys } = await import("../scripts/fixtures/sample-manifestor-41.js");
+  const text = normalizeGrammar(buildLifeQuestionsNarrative({ profile, geneKeys, activations }));
+  const html = renderLifeQuestionsDocument({
+    text, profile, geneKeys, activations,
+    bodygraph: { definedCenters: new Set(), definedChannels: [], personalityGates: new Set(), designGates: new Set() },
+  });
+  const tracker = html.slice(html.indexOf('<section class="tracker"'), html.indexOf("</section>", html.indexOf('<section class="tracker"')));
+  assert.ok(tracker.includes("Your four weeks") && tracker.includes("What I noticed"));
+  assert.ok(!tracker.includes('type="checkbox"') && !tracker.includes('class="tally"') && !tracker.includes("Check off"));
+  for (const k of ["expect", "week1", "week4", "final"]) assert.ok(tracker.includes(`data-k="${k}"`), k);
+  assert.match(html, /In <a href="#ch-\d+">What is my life about\?<\/a>, I read what my life keeps returning to\./);
+});

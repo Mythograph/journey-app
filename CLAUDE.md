@@ -134,8 +134,9 @@ into a shared package that **both** journey-app and the Story Loom app depend on
   The reading opens with a "What matters most" summary and closes with five
   "Writing It Forward" steps built around a personalized four-week experiment
   (strategy, authority and not-self practices; `experimentPractices()` also
-  feeds a fill-in tracker on the reading page: tap-to-check grids, tallies and
-  weekly notes, saved as the reader goes, with "Save a copy as PDF" as backup;
+  feeds "Your four weeks" on the reading page: the three practices as
+  reminders and room to write what she noticed each week, with no daily boxes
+  (the tick grids and tallies went on 5 Dec 2026), saved as the reader goes, with "Save a copy as PDF" as backup;
   the prototype saves to browser storage, the live version should save to the
   purchase record behind the reading's token). An optional signed closing note
   (`options.closingNote`) bridges to Story Loom; its copy lives in the app

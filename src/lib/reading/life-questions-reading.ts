@@ -94,7 +94,6 @@ const SEQ_KEYS: Record<string, "activation" | "venus" | "pearl"> = {
   "WHAT DO I OFFER THE WORLD": "pearl",
 };
 
-const DAYS = ["M", "T", "W", "T", "F", "S", "S"];
 
 interface Chapter {
   key: string; title: string; part: string; term: string; tab: string;
@@ -176,25 +175,22 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
     }).join("")}</div>`;
   };
 
+  // "Your four weeks" (was a daily tracker with tick grids and tallies until
+  // 5 Dec 2026): the three practices as reminders, and room to notice, with
+  // no daily boxes to fill. The note keys are unchanged, so earlier notes stay.
   const tracker = (): string => {
     const practices = experimentPractices(profile);
-    const grid = (pi: number, mode: "check" | "tally") => `<table class="grid"><thead><tr><th></th>${DAYS.map(d => `<th>${d}</th>`).join("")}</tr></thead><tbody>${
-      [1, 2, 3, 4].map(w => `<tr><th>Week ${w}</th>${DAYS.map((_, d) => mode === "check"
-        ? `<td><label class="box"><input type="checkbox" data-k="p${pi}w${w}d${d}" aria-label="Week ${w}, day ${d + 1}"><span></span></label></td>`
-        : `<td><input class="tally" type="number" min="0" max="20" inputmode="numeric" placeholder="0" data-k="p${pi}w${w}d${d}" aria-label="Week ${w}, day ${d + 1}, times"></td>`
-      ).join("")}</tr>`).join("")
-    }</tbody></table>`;
     const note = (k: string, rows: number, ph: string) => `<textarea data-k="${k}" rows="${rows}" placeholder="${esc(ph)}"></textarea>`;
     return `<section class="tracker" id="tracker">
-  <div class="tracker-bar"><div><p class="label">Your four-week tracker</p><p class="tracker-sub">Tap to check off each day. Everything saves as you go, right here in your reading.</p></div><div><p class="tracker-progress"><strong data-progress>0</strong> of ${practices.filter(p => p.mode === "check").length * 28} days</p><p class="save-state" data-save-state></p></div></div>
+  <div class="tracker-bar"><div><p class="label">Your four weeks</p><p class="tracker-sub">A place to notice. Write whenever something catches your attention. It saves as you go.</p></div><div><p class="save-state" data-save-state></p></div></div>
   <div class="tracker-page">
-    <div class="tp-dates"><label>Started on <input type="date" data-k="start"></label></div>
     <div class="tp-expect"><p class="tp-label">What I expect to notice</p>${note("expect", 2, "Write it today, so you can compare at the end.")}</div>
-    ${practices.map((pr, i) => `<div class="tp-practice"><div class="tp-ph"><span class="tp-num">${i + 1}</span><div><p class="tp-title">${esc(pr.title)}</p><p class="tp-detail">${esc(pr.detail)}</p><p class="tp-how">${pr.mode === "check" ? "Check off each day I practice it." : "Note how many times it shows up."}</p></div></div><div class="grid-wrap">${grid(i, pr.mode)}</div></div>`).join("")}
+    <p class="tp-label">What I'm trying</p>
+    ${practices.map((pr) => `<div class="tp-practice"><p class="tp-title">${esc(pr.title)}</p><p class="tp-detail">${esc(pr.detail)}</p></div>`).join("")}
   </div>
   <div class="tracker-page tp-second">
-    <p class="tp-label">Weekly check-ins · five minutes at the end of each week</p>
-    ${[1, 2, 3, 4].map(w => `<div class="tp-week"><p class="tp-wk">Week ${w}</p>${note(`week${w}`, 2, "What I noticed, and what I'll adjust")}</div>`).join("")}
+    <p class="tp-label">What I noticed</p>
+    ${[1, 2, 3, 4].map(w => `<div class="tp-week"><p class="tp-wk">Week ${w}</p>${note(`week${w}`, 3, "Anything I noticed this week, as much or as little as comes.")}</div>`).join("")}
     <div class="tp-week tp-final"><p class="tp-wk">After four weeks · What changed?</p>${note("final", 3, "Look back at what you expected. What's different now?")}</div>
     <p class="tp-save"><button type="button" class="linkish" onclick="printTracker()">Save a copy as PDF</button></p>
   </div>
@@ -212,7 +208,11 @@ export function renderLifeQuestionsDocument(input: LifeQuestionsDocumentInput): 
     }
     const f = focusMap[ch.key];
     const hasChart = ch.detail.length > 0;
+    const aboutAt = chapters.findIndex((c) => c.key === WEAVE_START_KEY);
     const voice = ch.voice.map((v, j) => {
+      if (ch.key === "WHAT SENTENCE WILL I CARRY" && aboutAt >= 0 && v.includes('"What is my life about?"')) {
+        return `<p>${esc(v).replace(esc('"What is my life about?"'), `<a href="#ch-${aboutAt + 1}">What is my life about?</a>`)}</p>`;
+      }
       const step = v.match(/^(\d)\. (.*)$/);
       if (step) {
         const [lead, ...rest] = step[2].split(/(?<=\.) /);
