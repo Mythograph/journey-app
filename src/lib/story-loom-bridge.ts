@@ -19,5 +19,5 @@ export const STORY_LOOM_NOTE: ClosingNote = {
     "The sentence you just wrote is the beginning of what I call your golden thread: the motivation running beneath everything you do. Story Loom is where that thread grows into a narrative field, a way of speaking about your work that sounds like you wherever it shows up. There are two ways in. You can work with me one-on-one, and we follow the thread together through your stories and the old myths you've been living by. Or you can use the Story Loom app and do that work at your own pace, with AI to help you along or without it, whichever suits you. If you feel the pull to go further, I'd love to hear where you're starting from.",
   signature: "Cléa",
   linkText: "Explore Story Loom",
-  url: "https://cleahernandez.com",
+  url: "https://app.mythograph.co/store",
 };
