@@ -6,9 +6,9 @@ export interface Purchase {
   token: string;
   email: string;
   name: string;
-  /** Stripe's checkout session id, or (for Paddle sales) Paddle's transaction id. */
+  /** Stripe's checkout session id (or, for any Paddle sale from 22 Nov to 3 Dec 2026, Paddle's transaction id). */
   stripeSessionId: string;
-  /** Who took the payment. Unset on older purchases, which were all Stripe. */
+  /** Who took the payment. Unset on older purchases, which were all Stripe. "paddle" only on purchases from 22 Nov to 3 Dec 2026. */
   provider?: "stripe" | "paddle";
   paidAt: string; // ISO timestamp
   birthData?: BirthData;
@@ -110,8 +110,8 @@ export async function updatePurchase(token: string, updates: Partial<Omit<Purcha
 }
 
 // ── Payment references ────────────────────────────────────────────────────────
-// Paddle can send the same sale more than once; a small index from its
-// transaction id to the purchase token makes a repeat do nothing.
+// Stripe can send the same sale more than once; a small index from its
+// session id to the purchase token makes a repeat do nothing.
 
 export async function tokenForPaymentRef(ref: string): Promise<string | null> {
   const store = await getStore();

@@ -25,7 +25,7 @@ computed in-process, with no third-party chart API at runtime.
 - **Netlify** hosting — adapter `@astrojs/netlify`, Functions, and **Blobs** for
   purchase/token storage.
 - **Chart engine**: `astronomy-engine`, `luxon`, `tz-lookup`, Nominatim geocoding.
-- **Payments**: Paddle checkout (overlay on the landing card) → `/api/paddle-webhook`. Moved from Stripe on 22 Nov 2026 (Log Book); the Stripe webhook stays for past purchases.
+- **Payments**: Stripe (payment link on the landing card) → `/api/stripe-webhook`. Journey moved to Paddle on 22 Nov 2026, but Paddle declined Journey on 3 Dec (Paddle is for Story Loom only), so it's back on Stripe; the leftover Paddle code was removed on 5 Dec 2026.
 - **Email**: the site sends its own emails through Resend (`src/lib/email.ts`, `src/lib/fulfil.ts`), from "Mythograph <noreply@mythograph.co>", 24 Nov 2026. Before that they went to Make.com webhooks with no scenario behind them, so none went out.
 - **Narrative**: deterministic template engine in `src/lib/cosmic-core/`, with an
   optional LLM polish pass (Anthropic Claude via `@anthropic-ai/sdk`).
@@ -267,7 +267,7 @@ The privacy notice (`src/lib/legal.ts`) names Kit.
 
 ## Pages / routes
 
-- `/` — landing: intro + two cards (free chart, $37 Journey Narrative → Paddle checkout, or the Stripe link if Paddle isn't set).
+- `/` — landing: intro + two cards (free chart, $37 Journey Narrative → the Stripe payment link).
 - `/chart` — free bodygraph tool. Birth-data form; on submit, server-renders the
   SVG plus type/authority/profile/channel copy and a synopsis.
 - `/journey/[token]` — paid reading. Verifies the purchase by token; three UI
@@ -277,26 +277,18 @@ The privacy notice (`src/lib/legal.ts`) names Kit.
 
 ## Purchase / fulfilment flow
 
-**Paddle (from 22 Nov 2026).** The landing card opens Paddle's checkout when
-`PUBLIC_PADDLE_CLIENT_TOKEN` and `PUBLIC_PADDLE_PRICE_JOURNEY` are set for the
-deploy (otherwise it keeps the Stripe link). Paddle's `transaction.completed`
-→ `paddle-webhook.ts` checks the signature (`PADDLE_WEBHOOK_SECRET`, from this
-site's own notification destination in Paddle; each destination has its own
-secret), ignores sales of other products (Paddle sends every sale on the
-account), reads the buyer's email from Paddle (`PADDLE_API_KEY`), creates the
-token and purchase, records the transaction id so a repeat does nothing, and
-sends the link email (`sendLinkEmailOnce`). If the email fails it answers 500,
-so Paddle sends the sale again; the repeat finds the purchase and retries only
-the email. A copy still goes to `MAKE_WEBHOOK_URL` if set. Netlify gives functions
-new env values only on a new deploy, so redeploy after changing one.
+**Paddle (22 Nov to 3 Dec 2026), removed.** Paddle declined Journey on 3 Dec,
+and its checkout and webhook were taken out on 5 Dec 2026. Any purchase made
+through it keeps `provider: "paddle"` and works like any other; its link email
+says the receipt came from Paddle.
 
-**Stripe (before 22 Nov 2026).**
+**Stripe.**
 
 Stripe Checkout (`buy.stripe.com/...` link on the landing page) →
 `checkout.session.completed` webhook → `stripe-webhook.ts` creates an HMAC token
 (`createPurchaseToken`, salted with `TOKEN_SECRET`) and a `Purchase` record in
 Blobs, records `ref:stripe:<session>` so a Stripe retry never makes a second
-purchase, and sends the link email the same way as Paddle. The reading page
+purchase, and sends the link email (`sendLinkEmailOnce`). The reading page
 later triggers narrative generation on first visit; `/api/save-narrative`
 then sends the "your reading is ready" email (`sendReadyEmailOnce`).
 
@@ -312,9 +304,7 @@ POST with `&confirm=send` sends). Tests: `npm test`.
 - `ENABLE_NARRATIVE_POLISH` — `"true"` to turn on layer-3 LLM polish (default off; classic only).
 - `READING_FORMAT` — `"life-questions"` for the new reading; unset = classic.
 - `TEST_READING_KEY` — secret (16+ chars) that unlocks `/test-reading`; unset = route is off.
-- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (past Stripe purchases)
-- `PADDLE_API_KEY`, `PADDLE_WEBHOOK_SECRET` (secret), `PADDLE_ENV` (`sandbox`/`production`)
-- `PUBLIC_PADDLE_CLIENT_TOKEN`, `PUBLIC_PADDLE_PRICE_JOURNEY`, `PUBLIC_PADDLE_ENV` (public, used in the page)
+- `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`
 - `RESEND_API_KEY` — the site's emails (link after purchase, reading ready). Without it no email goes out and the payment webhooks answer 500 so they retry.
 - `KIT_API_KEY` — secret, a Kit v4 key. `KIT_TAG_NAME` (default `Journey-purchaser`) or `KIT_TAG_ID` pick the tag. Used only for the "Hear from Cléa" opt-in.
 - `MAKE_WEBHOOK_URL`, `MAKE_NARRATIVE_WEBHOOK_URL` — optional copies to Make.com (Kit tags and the like); they no longer send email.
