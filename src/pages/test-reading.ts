@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { timingSafeEqual } from "node:crypto";
 import { savePurchase, createPurchaseToken } from "../lib/purchases.js";
+import { keyMatches } from "../lib/private-key.js";
 
 // Private, free test path for Cléa on the live site:
 //   /test-reading?key=<TEST_READING_KEY>              → a Life Questions reading
@@ -13,13 +13,6 @@ import { savePurchase, createPurchaseToken } from "../lib/purchases.js";
 //
 // Returns 404 unless TEST_READING_KEY is set (at least 16 characters) and the
 // key matches, so the route is invisible to anyone without the key.
-
-function keyMatches(given: string | null, expected: string | undefined): boolean {
-  if (!given || !expected || expected.length < 16) return false;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 export const GET: APIRoute = async ({ url, redirect }) => {
   if (!keyMatches(url.searchParams.get("key"), process.env.TEST_READING_KEY)) {

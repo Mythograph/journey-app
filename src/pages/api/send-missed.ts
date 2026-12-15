@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
-import { timingSafeEqual } from "node:crypto";
 import { listPurchases } from "../../lib/purchases.js";
 import { envOf, maskEmail, missedLinkEmails, sendLinkEmailOnce } from "../../lib/fulfil.js";
+import { keyMatches } from "../../lib/private-key.js";
 
 /**
  * Catching up on link emails that never went out (24 Nov 2026): before the
@@ -14,13 +14,6 @@ import { envOf, maskEmail, missedLinkEmails, sendLinkEmailOnce } from "../../lib
  * Only buyers who paid on or after `since`, haven't added birth details (so
  * never reached their page) and haven't had the email. Test readings never.
  */
-
-function keyMatches(given: string | null, expected: string | undefined): boolean {
-  if (!given || !expected || expected.length < 16) return false;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 

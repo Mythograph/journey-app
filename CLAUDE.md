@@ -53,6 +53,7 @@ src/
       bring-in.ts               GET ?token → { show } (only the signed-in writer who has Story Loom) / POST {token}: sends her SAVED woven story into Wander through src/lib/bring-in.ts
     account/sign-in.ts          "Sign in to write": keeps the token in a 30-min cookie here, opens the account's sign-in page
     account/back.ts             Where sign-in returns: back to /journey/<token>#writing
+    readings.ts                 Private list of every reading: /readings?key=TEST_READING_KEY (&tests=1 adds test readings). Who, when, status, format, an Open link; never their writing (15 Dec 2026)
     test-reading.ts             Private free test path: /test-reading?key=TEST_READING_KEY (&format=classic). 404 without the key. Creates an unpaid test purchase (format forced, no narrative email)
     dev/sample-life-questions.ts  DEV ONLY (404 outside astro dev) — creates a purchase with a finished Life Questions reading for the sample chart
   lib/
@@ -62,6 +63,8 @@ src/
     reading/weave.ts            "Weave your story" at the end of the reading: her own story, saved as writing key `weave` (up to 60,000 characters). "Gather my answers" pulls her answers in reading order; "Start from my reading's words" pulls the "What is my life about?" paragraphs. Both add below what's there, never replace. Under it, "Keep a copy": Download as Markdown (my-journey.md) and Save as PDF (prints only her story), both made in the browser, nothing sent anywhere; her whole story, chart words included (her own copy keeps everything)
     chart-words.ts              The strict chart-word check (Log Book, 4 Dec 2026): regex patterns for Human Design, Gene Keys and astrology words, shared by the server (isFreeOfChartWords, the gate before anything crosses to Story Loom) and the page (a gentle note under her woven story listing each chart word; tap to find it). Everyday words (sun, cross, shadow, gift) only count in a chart sense ("my Sun", "shadow of Impatience"). Nothing is removed for her
     bring-in.ts                 "Bring it into Story Loom" (Log Book, 4 Dec 2026): members only. Checks chart words here first (Story Loom checks again), then sends {ref, text} to Story Loom's /api/journey/narrative with only the sign-in cookie. ref is a one-way fingerprint of the token (journeyRef); the token never leaves this site. One reading makes one page in Wander; sending again replaces its words
+    readings-list.ts            Rows and HTML for /readings (status: waiting for birth details / being written / ready; "Has written" tag only, never the words)
+    private-key.ts              keyMatches: the TEST_READING_KEY check shared by /test-reading, /readings and /api/send-missed
     mythograph-account.ts       Who is signed in (free Mythograph account, shared cookie on mythograph.co) and whose writing a reading holds
     story-loom-bridge.ts        Signed closing note bridging Life Questions readings to Story Loom (app layer, not cosmic-core)
     reading/chart-snapshot.ts   ChartSnapshot (saved with each Life Questions reading) + adapters to profile/Gene Keys/activations
