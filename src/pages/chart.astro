@@ -162,7 +162,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
           <p class="text-[16px] leading-relaxed">
             {withJourneyLinks(synopsis).map((p) =>
               p.isLink
-                ? <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
+                ? <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
                 : <Fragment>{p.text}</Fragment>
             )}
           </p>
@@ -188,7 +188,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
                     <p class="text-[15px] leading-relaxed opacity-80">
                       {withJourneyLinks(c.description).map((p) =>
                         p.isLink
-                          ? <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
+                          ? <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
                           : <Fragment>{p.text}</Fragment>
                       )}
                     </p>
@@ -205,7 +205,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
             <p class="text-sm opacity-70">
               You have no fully-defined channels. This is unusual and meaningful. Your
               design is highly responsive to who and what is in the room with you. The{" "}
-              <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">Journey Narrative</a>
+              <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">Journey Narrative</a>
               {" "}goes deeper into what that means.
             </p>
           </section>
@@ -219,7 +219,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
           <p class="text-[15px] leading-relaxed opacity-85">
             {withJourneyLinks(TYPE_DESCRIPTIONS[chart.type]).map((p) =>
               p.isLink
-                ? <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
+                ? <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
                 : <Fragment>{p.text}</Fragment>
             )}
           </p>
@@ -233,7 +233,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
           <p class="text-[15px] leading-relaxed opacity-85">
             {withJourneyLinks(AUTHORITY_DESCRIPTIONS[chart.authority]).map((p) =>
               p.isLink
-                ? <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
+                ? <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
                 : <Fragment>{p.text}</Fragment>
             )}
           </p>
@@ -249,7 +249,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
           <p class="text-[15px] leading-relaxed opacity-85">
             {withJourneyLinks(PROFILE_DESCRIPTIONS[chart.profile] ?? "Your profile shapes how you meet the world. The Journey Narrative goes into the lines and roles in depth.").map((p) =>
               p.isLink
-                ? <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
+                ? <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">{p.text}</a>
                 : <Fragment>{p.text}</Fragment>
             )}
           </p>
@@ -262,7 +262,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
           <p class="text-base font-medium leading-snug mb-2">{chart.incarnationCross}</p>
           <p class="text-[15px] leading-relaxed opacity-85">
             The thematic arc of your life, named.{" "}
-            <a href="/#journey-narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">The Journey Narrative</a>
+            <a href="/narrative" class="underline decoration-dotted underline-offset-2 hover:decoration-solid">The Journey Narrative</a>
             {" "}reads yours in full.
           </p>
         </section>
@@ -322,7 +322,7 @@ const profileName = chart ? (PROFILE_NAMES[chart.profile] ?? chart.profile) : ""
             Your channels, your gates, your incarnation cross, told as one story.
           </p>
           <a
-            href="/#journey-narrative"
+            href="/narrative"
             class="inline-block rounded bg-[#3a4f99] px-5 py-2 text-sm font-medium hover:bg-[#2d3f80] transition"
             style="color: white"
           >

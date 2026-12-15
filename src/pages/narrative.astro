@@ -1,0 +1,115 @@
+---
+import Base from "~/layouts/Base.astro";
+import { JOURNEY_CHECKOUT_URL, JOURNEY_PRICE } from "~/lib/checkout";
+
+// The Journey Narrative's own page (15 Dec 2026): the link Cléa sends people.
+// Draft copy for Cléa's voice pass.
+
+const parts = [
+  {
+    name: "How I'm built",
+    body: "The kind of energy you have, the role you're here to play, where your energy is steady and where you borrow it, and how you know what's right for you.",
+  },
+  {
+    name: "Where I've been",
+    body: "What you started out carrying, what keeps testing you, where you're most tender, and what keeps you going.",
+  },
+  {
+    name: "What I'm here for",
+    body: "What your life is about, how what you carry comes out in your voice and values, and where your life is pulling you.",
+  },
+  {
+    name: "Where I belong",
+    body: "Your genius, how you love and connect, and what you offer the world, read from your Gene Keys.",
+  },
+];
+
+const steps = [
+  "Buy your reading. Payment is through Stripe.",
+  "An email arrives with a private link to your reading page.",
+  "Add your birth date, time and place there.",
+  "Your reading is written, and we email you when it's ready.",
+];
+---
+
+<Base
+  title="Journey Narrative · Mythograph"
+  description="A long, personal reading of your Human Design and Gene Keys, written around the questions your life keeps asking. By Cléa Hernández."
+>
+  <p class="text-sm uppercase tracking-widest text-[color:var(--color-indigo)]">Journey Narrative · {JOURNEY_PRICE}</p>
+  <h1 class="mt-3">The questions your life keeps asking, read from your chart</h1>
+  <p class="mt-6 text-lg">
+    The Journey Narrative is a long, personal reading of your Human Design and Gene Keys.
+    Each chapter opens with a question you already carry, like <em>What keeps testing me?</em> or
+    <em>What is my life about?</em> It starts with a moment from your own life you'll likely recognize,
+    then shows you where that moment sits in your chart.
+  </p>
+
+  <p class="mt-8">
+    <a
+      href={JOURNEY_CHECKOUT_URL}
+      class="inline-block rounded-lg bg-[color:var(--color-ink)] px-6 py-3 text-[color:var(--color-warm-white)] no-underline transition hover:opacity-90"
+      style="color: var(--color-warm-white)"
+    >Begin my Journey Narrative · {JOURNEY_PRICE}</a>
+  </p>
+
+  <section class="mt-16">
+    <h2 class="text-2xl">What's inside</h2>
+    <p class="mt-3">
+      The reading opens with what matters most in your design, then moves through four parts.
+    </p>
+    <dl class="mt-6 grid gap-5 sm:grid-cols-2">
+      {parts.map((p) => (
+        <div class="rounded-lg border border-[color:var(--color-ink)]/10 p-5">
+          <dt class="font-semibold">{p.name}</dt>
+          <dd class="mt-2 text-base">{p.body}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6">
+      It closes with <strong>Writing it forward</strong>: five short steps and a four-week experiment
+      shaped to your design, with room to note what you notice each week.
+    </p>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl">Room for your own words</h2>
+    <p class="mt-3">
+      Every question in the reading has space to write. Your writing is private to you, kept with a
+      free Mythograph account. When you're ready, you can weave your answers into one story and keep a copy.
+    </p>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl">New to Human Design?</h2>
+    <p class="mt-3">
+      You don't need to know anything first. The reading begins with a short guide, and each chart word
+      is explained where it appears. If you already know your chart, the folded notes in each chapter
+      go further.
+    </p>
+  </section>
+
+  <section class="mt-14">
+    <h2 class="text-2xl">How it works</h2>
+    <ol class="mt-4 list-decimal space-y-2 pl-6">
+      {steps.map((s) => <li>{s}</li>)}
+    </ol>
+    <p class="mt-4">
+      Your reading stays at your private link, and you can save it as a PDF any time.
+      If it isn't right for you, you can have a full refund within 14 days, for any reason.
+    </p>
+  </section>
+
+  <section class="mt-14 border-t border-[color:var(--color-ink)]/10 pt-10">
+    <p>
+      <a
+        href={JOURNEY_CHECKOUT_URL}
+        class="inline-block rounded-lg bg-[color:var(--color-ink)] px-6 py-3 text-[color:var(--color-warm-white)] no-underline transition hover:opacity-90"
+      style="color: var(--color-warm-white)"
+      >Begin my Journey Narrative · {JOURNEY_PRICE}</a>
+    </p>
+    <p class="mt-6 text-base">
+      Not ready yet? <a href="/chart">Start with your free chart</a>.
+    </p>
+  </section>
+</Base>

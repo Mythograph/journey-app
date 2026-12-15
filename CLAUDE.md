@@ -38,7 +38,8 @@ src/
   layouts/Base.astro            Shared HTML shell: <head>, centered <main> (max-w-3xl)
   styles/global.css             Tailwind import, @theme palette + fonts, base element styles
   pages/
-    index.astro                 Landing page — two cards: free chart + $37 Stripe link
+    index.astro                 Landing page: the Journey Narrative leads (→ /narrative), free chart as a smaller line (15 Dec 2026)
+    narrative.astro             The Journey Narrative's own page, the link Cléa sends: what it is, what's inside, how it works, Stripe button (draft copy, 15 Dec 2026)
     chart.astro                 Free bodygraph tool (form + server-rendered chart + copy)
     journey/[token].astro       Token-gated paid reading page (3 states: ready / generating / no-data)
     dev/test-journey.ts         DEV ONLY (404 outside astro dev) — creates a fake purchase + redirects to a reading
@@ -270,7 +271,8 @@ The privacy notice (`src/lib/legal.ts`) names Kit.
 
 ## Pages / routes
 
-- `/` — landing: intro + two cards (free chart, $37 Journey Narrative → the Stripe payment link).
+- `/` — landing: the Journey Narrative card (→ `/narrative`), then a line to the free chart.
+- `/narrative` — the Journey Narrative's own page; its buttons go to the Stripe payment link (`src/lib/checkout.ts`).
 - `/chart` — free bodygraph tool. Birth-data form; on submit, server-renders the
   SVG plus type/authority/profile/channel copy and a synopsis.
 - `/journey/[token]` — paid reading. Verifies the purchase by token; three UI
@@ -287,7 +289,7 @@ says the receipt came from Paddle.
 
 **Stripe.**
 
-Stripe Checkout (`buy.stripe.com/...` link on the landing page) →
+Stripe Checkout (`buy.stripe.com/...` link on `/narrative`, kept in `src/lib/checkout.ts`; promotion codes on) →
 `checkout.session.completed` webhook → `stripe-webhook.ts` creates an HMAC token
 (`createPurchaseToken`, salted with `TOKEN_SECRET`) and a `Purchase` record in
 Blobs, records `ref:stripe:<session>` so a Stripe retry never makes a second
